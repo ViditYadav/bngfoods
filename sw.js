@@ -1,6 +1,6 @@
 /* BNG Foods offline helper. Pages and store.json: always try the network first (so edits show up straight away).
    Images and fonts: served from the phone's cache, refreshed in the background. Google Sheet and order services are never cached. */
-const V = "bng-v3-1";
+const V = "bng-v3-2";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(["./", "index.html", "store.json", "images/logo.png", "images/range.webp"]).catch(() => {}))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

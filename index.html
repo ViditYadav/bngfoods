@@ -909,9 +909,15 @@ function showHero(i){
   $("#heroTitle").textContent = s.title; $("#heroLine").textContent = s.line;
   $("#hero").style.backgroundColor = s.bg;
 }
-function startHero(){ clearInterval(heroTimer); if(HERO.length < 2 || reduceMotion()) return; heroTimer = setInterval(() => { if(!heroPaused && !document.hidden) showHero(heroI + 1); }, 4500); }
-$("#hero").addEventListener("mouseenter", () => heroPaused = true);
-$("#hero").addEventListener("mouseleave", () => heroPaused = false);
+/* Slides keep changing on phones too: a tap no longer pauses them (phones fire a "mouse enter" on tap but never "leave"),
+   and phones with "remove animations" / battery saver still get the slides, just switched without the fade. */
+function startHero(){ clearInterval(heroTimer); if(HERO.length < 2) return; heroTimer = setInterval(() => { if(!heroPaused && !document.hidden) showHero(heroI + 1); }, reduceMotion() ? 6000 : 4500); }
+$("#hero").addEventListener("pointerenter", e => { if(e.pointerType === "mouse") heroPaused = true; });
+$("#hero").addEventListener("pointerleave", e => { if(e.pointerType === "mouse") heroPaused = false; });
+let swX = null, swY = 0;
+$("#heroArt").addEventListener("touchstart", e => { swX = e.touches[0].clientX; swY = e.touches[0].clientY; }, {passive: true});
+$("#heroArt").addEventListener("touchend", e => { if(swX === null || HERO.length < 2) return; const dx = e.changedTouches[0].clientX - swX, dy = e.changedTouches[0].clientY - swY; swX = null;
+  if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){ showHero(heroI + (dx < 0 ? 1 : -1)); startHero(); } }, {passive: true});
 $("#heroTabs").addEventListener("click", e => { const b = e.target.closest("[data-hero]"); if(b){ showHero(+b.dataset.hero); startHero(); } });
 try{ matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", startHero); }catch{}
 
