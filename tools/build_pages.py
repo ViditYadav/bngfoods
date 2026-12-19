@@ -173,7 +173,7 @@ def page(depth, title, desc, canonical, body, ld, shop, og_image=None):
     wa = f"https://wa.me/{shop['whatsapp']}?text=" + urllib.parse.quote(f"Namaste {shop['name']}, I have a question about your products.")
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{GA_HEAD}<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(canonical)}">
@@ -195,7 +195,7 @@ def page(depth, title, desc, canonical, body, ld, shop, og_image=None):
 {body}
 </main>
 {footer(depth, shop)}
-</body></html>
+{GA_CLICKS}</body></html>
 """
 
 def address_line(shop):
@@ -249,6 +249,10 @@ def card(p, up):
     lo = min(pk[1] for pk in p["packs"])
     return f'<a class="card" href="{up}products/{p["slug"]}/">{pic}<b>{e(p["name"])}</b><span lang="hi">{e(p.get("hindi",""))}</span><br><span>From {inr(lo)}</span></a>'
 
+
+GA_ID = "G-ES2YNW5KF4"   # Google Analytics 4 – change here if the property changes
+GA_HEAD = '<!-- Google Analytics 4 -->\n<script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","{GA}");</script>\n'.replace("{GA}", GA_ID)
+GA_CLICKS = '<script>/* Counts calls, WhatsApp chats, emails and catalogue opens in Google Analytics */\ndocument.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.gtag)return;var h=a.getAttribute("href")||"",n=null,p={link_url:h.slice(0,100),link_text:(a.textContent||"").trim().slice(0,60)};\nif(a.id==="sendWa")n="order_whatsapp_send";else if(a.id==="bulkSend")n="bulk_enquiry_whatsapp";else if(/^tel:/.test(h))n="call_click";else if(/wa\\.me|whatsapp\\.com/.test(h))n="whatsapp_click";else if(/^mailto:/.test(h))n="email_click";else if(/brochure|catalog/i.test(h)||a.hasAttribute("download"))n="catalogue_open";\nif(n)gtag("event",n,p);},true);</script>\n'
 
 TITLE_MAX, DESC_MAX = 60, 155
 
