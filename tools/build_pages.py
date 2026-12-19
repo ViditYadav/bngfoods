@@ -378,7 +378,7 @@ def bulk_page(products, shop):
     desc = f"Factory-direct bulk spices and masala from {shop['name']}: " + \
            ", ".join(p["name"] for p, _ in bulk_items[:5]) + f". Bags of {', '.join(sizes)}. GST invoice. Private label on request."
     rows = "".join(f"<tr><td><a href='{up}products/{p['slug']}/'>{e(p['name'])}</a><br><span lang='hi' style='color:#7b6a58;font-size:13px'>{e(p.get('hindi',''))}</span></td>"
-                   f"<td>{' · '.join(e(pk[0]) + ' <b>' + inr(pk[1]) + '</b>' for pk in b)}</td></tr>" for p, b in bulk_items)
+                   f"<td>{' · '.join(e(pk[0]) for pk in b)}</td></tr>" for p, b in bulk_items)   # no prices: bulk rates are shared on WhatsApp/call
     quote = wa_link(shop, f"Namaste {shop['name']}, I want bulk price for spices.")
     tel = re.sub(r"\D", "", shop.get("phoneDisplay", "")) or shop["whatsapp"]; tel = ("91" + tel) if len(tel) == 10 else tel
     faqs = [
@@ -401,7 +401,7 @@ def bulk_page(products, shop):
   <li><b>Private label &amp; custom packing</b> – your brand, your pack size.</li>
   <li><b>Registered supplier:</b> {shop['_lic_short']}</li>
 </ul></div>
-{('<h2>Bulk price list</h2><table><thead><tr><th>Product</th><th>Bulk packs</th></tr></thead><tbody>' + rows + '</tbody></table>') if rows else ''}
+{('<h2>Products available in bulk</h2><table><thead><tr><th>Product</th><th>Bulk bag sizes</th></tr></thead><tbody>' + rows + '</tbody></table><p class="lead" style="margin-top:10px">Bulk rates depend on quantity and current market price. <a href="' + e(quote) + '">Ask on WhatsApp</a> or call for today&#39;s rate.</p>') if rows else ''}
 <h2>Questions</h2>{faq_html}
 """
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
