@@ -451,8 +451,11 @@ def main():
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{site}{u}</loc><lastmod>{home_lm if u in ('/', '/brochure/') else lm(u)}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Bingbot"]
-    write("robots.txt", "# Search engines and AI assistants are welcome to read this site.\nUser-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /tools/\n\n"
-          "# AI search and answer engines (ChatGPT, Perplexity, Claude, Gemini, Bing Copilot)\n" + "".join(f"User-agent: {b}\nAllow: /\n" for b in bots) + f"\nSitemap: {site}/sitemap.xml\n")
+    # One shared group, so the private-area rules apply to every bot (a bot named in its own
+    # group would otherwise ignore the rules written for "*").
+    write("robots.txt", "# Search engines and AI assistants (ChatGPT, Perplexity, Claude, Gemini, Copilot) are welcome.\n"
+          "User-agent: *\n" + "".join(f"User-agent: {b}\n" for b in bots) +
+          "Allow: /\nDisallow: /admin/\nDisallow: /tools/\nDisallow: /*.xlsx$\n\n" + f"Sitemap: {site}/sitemap.xml\n")
 
     # llms.txt: a plain summary that AI assistants (ChatGPT, Perplexity, Claude, Gemini) read. Rebuilt from your product list.
     tel = shop.get("phoneDisplay", "") or ("+" + shop.get("whatsapp", ""))
