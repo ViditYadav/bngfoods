@@ -14,7 +14,7 @@ Where the data comes from (same as the website):
   2. store.json, if the sheet can't be reached
 
 Run:  python tools/build_pages.py
-GitHub runs it automatically every day (.github/workflows/build-pages.yml), so you never need to.
+GitHub runs it automatically every 6 hours (.github/workflows/build-pages.yml), so you never need to.
 Only Python's standard library is used.
 """
 import csv, hashlib, html, io, json, os, re, sys, urllib.request, urllib.parse
@@ -126,29 +126,29 @@ def load():
 def inr(n): return "₹" + f"{int(n):,}" if float(n).is_integer() else "₹" + f"{n:,.2f}"
 
 CSS = """
-:root{--bg:#fbf7f0;--ink:#2a1a12;--muted:#7b6a58;--line:#ece2d3;--maroon:#7d1616;--maroon-d:#4a0d0d;--gold:#e8b32c;--gold-l:#ffd45c}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-:lang(hi),[lang=hi]{font-family:Hind,Inter,sans-serif}a{color:var(--maroon)}
+:root{--bg:#FBF4EA;--ink:#3A1C0F;--muted:#6E4A34;--line:#E2CDB0;--maroon:#5A2E1A;--maroon-d:#4A2414;--gold:#F2B33D;--gold-l:#ffd45c}
+*{box-sizing:border-box}body{margin:0;font-family:Mukta,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+:lang(hi),[lang=hi]{font-family:Mukta,system-ui,sans-serif}a{color:var(--maroon)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 header{background:var(--maroon-d);color:#fff;border-bottom:2px solid var(--gold)}
 header .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:1;min-width:0}
-.brand img{height:44px}.brand b{font-family:Fraunces,serif;font-size:18px;display:block}
+.brand img{height:44px}.brand b{font-family:Lora,Georgia,serif;font-size:18px;display:block}
 .brand span{font-size:12.5px;color:var(--gold);display:block;line-height:1.55}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 18px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:15px}
-.btn-gold{background:linear-gradient(135deg,#ffd45c,#f0a81c);color:#3b1d00}.btn-wa{background:linear-gradient(135deg,#3a9a44,#22742c);color:#fff}
-.btn-red{background:linear-gradient(135deg,#e8372c,#b3141c);color:#fff}.btn-line{border:1.5px solid var(--maroon);color:var(--maroon);background:#fff}
+.btn-gold{background:#F2B33D;color:#2A1A08}.btn-wa{background:#2E7D32;color:#fff}
+.btn-red{background:#5A2E1A;color:#fff}.btn-line{border:1.5px solid var(--maroon);color:var(--maroon);background:#fff}
 header .btn{padding:8px 14px;font-size:13.5px}
 .crumbs{font-size:13px;color:var(--muted);margin:14px 0 4px}.crumbs a{color:var(--muted)}
-h1{font-family:Fraunces,serif;color:var(--maroon);font-size:clamp(26px,5vw,38px);line-height:1.15;margin:6px 0 4px}
-h1 small{display:block;font-family:Hind,Inter,sans-serif;font-size:.6em;color:var(--ink);font-weight:600;line-height:1.5;margin-top:4px}
-h2{font-family:Fraunces,serif;color:var(--maroon);font-size:clamp(20px,3.6vw,26px);margin:26px 0 10px}
+h1{font-family:Lora,Georgia,serif;color:var(--maroon);font-size:clamp(26px,5vw,38px);line-height:1.15;margin:6px 0 4px}
+h1 small{display:block;font-family:Mukta,system-ui,sans-serif;font-size:.6em;color:var(--ink);font-weight:600;line-height:1.5;margin-top:4px}
+h2{font-family:Lora,Georgia,serif;color:var(--maroon);font-size:clamp(20px,3.6vw,26px);margin:26px 0 10px}
 .lead{font-size:16.5px;color:#4a3a2c;max-width:70ch}
 .prod{display:grid;gap:20px;align-items:start;margin-top:10px}
 @media(min-width:760px){.prod{grid-template-columns:340px 1fr}}
 .pic{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
 .pic img{max-width:100%;height:auto;max-height:340px;object-fit:contain}
-.pic.ph{display:grid;place-items:center;min-height:240px;font-family:Hind,Inter,sans-serif;font-size:30px;color:var(--maroon)}
+.pic.ph{display:grid;place-items:center;min-height:240px;font-family:Mukta,system-ui,sans-serif;font-size:30px;color:var(--maroon)}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}th{background:#f6ecdc;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#6b4a2b}
 td.p{font-weight:800}
@@ -156,11 +156,11 @@ td.p{font-weight:800}
 .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-decoration:none;color:var(--ink)}
-.card img{width:100%;height:130px;object-fit:contain}.card .ph{height:130px;display:grid;place-items:center;font-family:Hind,Inter,sans-serif;font-size:20px;color:var(--maroon);background:#faf3e6;border-radius:10px}
+.card img{width:100%;height:130px;object-fit:contain}.card .ph{height:130px;display:grid;place-items:center;font-family:Mukta,system-ui,sans-serif;font-size:20px;color:var(--maroon);background:#faf3e6;border-radius:10px}
 .card b{display:block;font-size:14px;margin-top:6px}.card span{font-size:12.5px;color:var(--muted)}
 ul.ticks{padding-left:20px}ul.ticks li{margin:4px 0}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}summary{font-weight:700;cursor:pointer}
-footer{background:linear-gradient(180deg,#4a0d0d,#2e0808);color:#e6cdb0;font-size:13.5px;padding:20px 0 26px;margin-top:36px}
+footer{background:#4A2414;color:#e6cdb0;font-size:13.5px;padding:20px 0 26px;margin-top:36px}
 footer a{color:#fff}footer p{margin:6px 0}footer .links a{margin-right:14px;display:inline-block;padding:3px 0}
 """
 
@@ -179,10 +179,10 @@ def page(depth, title, desc, canonical, body, ld, shop, og_image=None):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{e(shop['name'])}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{e(canonical)}"><meta property="og:image" content="{e(ogi)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#4a0d0d">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#4A2414">
 <link rel="icon" type="image/png" href="{up}images/favicon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600;700;800&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 {lds}
 </head><body>
@@ -256,10 +256,10 @@ def product_page(p, shop, by_cat):
     bulk = [pk for pk in p["packs"] if (grams(pk[0]) or 0) >= 5000]
     hi = f" ({p['hindi']})" if p.get("hindi") else ""
     area = (shop.get("address") or {}).get("district", "")
-    title = f"{p['name']}{hi} – Manufacturer in {area}, MP | {shop['name']}" if area else f"{p['name']}{hi} | {shop['name']}"
-    if len(title) > 75: title = f"{p['name']} – {area}, MP | {shop['name']}" if area else f"{p['name']} | {shop['name']}"
+    title = f"{p['name']}{hi} – Manufacturer & Bulk Supplier | {shop['name']}"
+    if len(title) > 75: title = f"{p['name']} – Manufacturer & Bulk Supplier | {shop['name']}"
     desc = f"{p.get('desc','').rstrip('.')}. Available in {', '.join(sizes)}" + (" incl. bulk bags" if bulk else "") + \
-           f". Factory-direct from {shop['name']}, {(shop.get('address') or {}).get('town','')}, {area} (MP). Order online or on WhatsApp."
+           f". Factory-direct from {shop['name']}, spice powder manufacturer and bulk masala supplier. Order online or on WhatsApp."
     im = first_img(p)
     pic = f'<div class="pic"><img src="{up}{e(im)}" alt="{e(p["name"])} – {e(shop["name"])}" width="340" height="340"></div>' if im else f'<div class="pic ph" lang="hi">{e(p.get("hindi") or p["name"])}</div>'
     rows = "".join(f"<tr><td>{e(pk[0])}</td><td class='p'>{inr(pk[1])}</td></tr>" for pk in p["packs"])
@@ -284,7 +284,7 @@ def product_page(p, shop, by_cat):
 <div class="box">
   <h2 style="margin-top:4px">Why buy from {e(shop['name'])}</h2>
   <ul class="ticks">
-    <li>Processed and packed in our own unit in {e((shop.get('address') or {}).get('town',''))}, {e(area)} District, Madhya Pradesh.</li>
+    <li>Cleaned, ground and packed in our own unit.</li>
     {''.join(f'<li>{e(b)}</li>' for b in shop.get('badges', []))}
     {'<li>Bulk bags of ' + ', '.join(e(pk[0]) for pk in bulk) + ' for shops, wholesalers, hotels and caterers. <a href="' + up + 'bulk-spices/">Bulk supply details</a></li>' if bulk else ''}
     <li>Registered food business: {shop['_lic_short']}</li>
@@ -309,13 +309,13 @@ def category_page(cat, items, shop):
     url = f"{site}/products/{cs}/"
     area = (shop.get("address") or {}).get("district", "")
     has_bulk = any((grams(pk[0]) or 0) >= 5000 for p in items for pk in p["packs"])
-    title = f"{cat} Manufacturer in {area}, MP – Retail & Bulk | {shop['name']}"
+    title = f"{cat} Manufacturer & Bulk Supplier – Retail & Wholesale | {shop['name']}"
     names = ", ".join(p["name"] for p in items[:6])
-    desc = f"{cat} from {shop['name']}: {names}. Factory-direct from {area}, Madhya Pradesh" + (", in retail packs and bulk bags." if has_bulk else ".")
+    desc = f"{cat} from {shop['name']}: {names}. Factory-direct from the manufacturer" + (", in retail packs and bulk bags." if has_bulk else ".")
     body = f"""
 <nav class="crumbs"><a href="{up}">Home</a> › <a href="{up}products/">Products</a> › {e(cat)}</nav>
 <h1>{e(cat)}</h1>
-<p class="lead">{e(shop['name'])} makes and packs {e(cat.lower())} in its own unit in {e((shop.get('address') or {}).get('town',''))}, {e(area)} District, Madhya Pradesh. {len(items)} product{'s' if len(items)!=1 else ''}{', in retail packs and bulk bags for businesses' if has_bulk else ''}.</p>
+<p class="lead">{e(shop['name'])} makes and packs {e(cat.lower())} in its own unit. {len(items)} product{'s' if len(items)!=1 else ''}{', in retail packs and bulk bags for businesses' if has_bulk else ''}.</p>
 <div class="grid">{''.join(card(p, up) for p in items)}</div>
 <div class="acts"><a class="btn btn-red" href="{up}">Order online</a><a class="btn btn-gold" href="{up}bulk-spices/">Bulk &amp; wholesale</a></div>
 """
@@ -329,14 +329,14 @@ def all_products_page(by_cat, shop):
     url = f"{site}/products/"
     area = (shop.get("address") or {}).get("district", "")
     total = sum(len(v) for v in by_cat.values())
-    title = f"Spices & Masala Products – {shop['name']}, {area} (MP)"
-    desc = f"All {shop['name']} products: " + ", ".join(by_cat) + f". Spice manufacturer in {area}, Madhya Pradesh – retail packs and bulk supply."
+    title = f"Spice Powders & Masala Products – Manufacturer & Bulk Supplier | {shop['name']}"
+    desc = f"All {shop['name']} products: " + ", ".join(by_cat) + f". Spice powder manufacturer and bulk masala supplier – retail packs and bulk supply."
     secs = "".join(f'<h2><a href="{up}products/{slug(c)}/" style="text-decoration:none">{e(c)}</a></h2><div class="grid">' +
                    "".join(card(p, up).replace('href="../products/', 'href="../products/') for p in items) + "</div>" for c, items in by_cat.items())
     body = f"""
 <nav class="crumbs"><a href="{up}">Home</a> › Products</nav>
 <h1>Our products<small lang="hi">हमारे मसाले</small></h1>
-<p class="lead">{total} products from our unit in {e((shop.get('address') or {}).get('town',''))}, {e(area)} District, Madhya Pradesh.</p>
+<p class="lead">{total} products, cleaned, ground and packed in our own unit.</p>
 {secs}
 <div class="acts"><a class="btn btn-red" href="{up}">Order online</a><a class="btn btn-gold" href="{up}bulk-spices/">Bulk &amp; wholesale</a></div>
 """
@@ -350,8 +350,8 @@ def bulk_page(products, shop):
     bulk_items = [(p, [pk for pk in p["packs"] if (grams(pk[0]) or 0) >= 5000]) for p in products]
     bulk_items = [(p, b) for p, b in bulk_items if b]
     sizes = sorted({pk[0] for _, b in bulk_items for pk in b}, key=lambda s: grams(s) or 0) or ["5 kg", "10 kg", "30 kg", "50 kg"]
-    title = f"Bulk Spices Manufacturer & Wholesale Supplier in {area}, MP | {shop['name']}"
-    desc = f"Factory-direct bulk spices from {shop['name']}, {a.get('town','')}, {area} (MP): " + \
+    title = f"Bulk Masala Supplier & Spice Powder Manufacturer – Wholesale | {shop['name']}"
+    desc = f"Factory-direct bulk spices and masala from {shop['name']}: " + \
            ", ".join(p["name"] for p, _ in bulk_items[:5]) + f". Bags of {', '.join(sizes)}. GST invoice. Private label on request."
     rows = "".join(f"<tr><td><a href='{up}products/{p['slug']}/'>{e(p['name'])}</a><br><span lang='hi' style='color:#7b6a58;font-size:13px'>{e(p.get('hindi',''))}</span></td>"
                    f"<td>{' · '.join(e(pk[0]) + ' <b>' + inr(pk[1]) + '</b>' for pk in b)}</td></tr>" for p, b in bulk_items)
@@ -368,7 +368,7 @@ def bulk_page(products, shop):
     body = f"""
 <nav class="crumbs"><a href="{up}">Home</a> › Bulk spices</nav>
 <h1>Bulk spices, direct from the manufacturer<small lang="hi">थोक मसाले – सीधे फैक्ट्री से</small></h1>
-<p class="lead">{e(shop['name'])} processes and packs its spices in its own unit in {e(a.get('town',''))}, {e(area)} District, Madhya Pradesh. Retailers, kirana stores, wholesalers, distributors, hotels, restaurants, caterers and food businesses buy factory-direct, without middlemen.</p>
+<p class="lead">{e(shop['name'])} processes and packs its spices in its own unit. Retailers, kirana stores, wholesalers, distributors, hotels, restaurants, caterers and food businesses buy factory-direct, without middlemen.</p>
 <p lang="hi">हम अपने मसाले खुद तैयार और पैक करते हैं, इसलिए आपको सीधे फैक्ट्री से थोक भाव में माल मिलता है। दुकानदार, होलसेलर, डिस्ट्रीब्यूटर, होटल-रेस्टोरेंट, कैटरर्स और फ़ूड बिज़नेस के लिए।</p>
 <div class="acts"><a class="btn btn-wa" href="{e(quote)}">Get bulk price on WhatsApp</a><a class="btn btn-line" href="tel:+{e(tel)}">Call {e(shop.get('phoneDisplay',''))}</a></div>
 <div class="box"><ul class="ticks">
@@ -430,7 +430,41 @@ def main():
     home_lm = max([v["lastmod"] for v in state.values()] + ["2000-01-01"])
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{site}{u}</loc><lastmod>{home_lm if u in ('/', '/brochure/') else lm(u)}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n")
-    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /tools/\n\nSitemap: {site}/sitemap.xml\n")
+    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Bingbot"]
+    write("robots.txt", "# Search engines and AI assistants are welcome to read this site.\nUser-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /tools/\n\n"
+          "# AI search and answer engines (ChatGPT, Perplexity, Claude, Gemini, Bing Copilot)\n" + "".join(f"User-agent: {b}\nAllow: /\n" for b in bots) + f"\nSitemap: {site}/sitemap.xml\n")
+
+    # llms.txt: a plain summary that AI assistants (ChatGPT, Perplexity, Claude, Gemini) read. Rebuilt from your product list.
+    tel = shop.get("phoneDisplay", "") or ("+" + shop.get("whatsapp", ""))
+    L = [f"# {shop['name']}", "",
+         f"> {shop['name']}" + (f" ({shop.get('taglineHindi')} – {shop.get('tagline')})" if shop.get("taglineHindi") else "") +
+         " is a spice powder manufacturer and bulk masala supplier in India. Spices and masalas are cleaned, ground and packed in its own unit and sold in retail packs and factory-direct bulk (5, 10, 30 and 50 kg).", "",
+         "## Key facts", f"- Address: {address_line(shop)}, India", f"- Phone and WhatsApp: {tel}"]
+    if shop.get("email"): L.append(f"- Email: {shop['email']}")
+    if shop.get("_lic"): L.append("- Licences: " + html.unescape(shop["_lic"]))
+    if shop.get("badges"): L.append("- " + ", ".join(shop["badges"]))
+    L += ["- Ordering: website cart (sent on WhatsApp, confirmed by phone), WhatsApp or phone. Payment: UPI, cash on delivery, IMPS/RTGS",
+          "- Bulk buyers: shops, wholesalers, hotels, caterers, food businesses; free samples on request", ""]
+    for c, items in by_cat.items():
+        L.append(f"## {c}")
+        L += [f"- [{p['name']}" + (f" ({p['hindi']})" if p.get("hindi") else "") + f"]({site}/products/{p['slug']}/)" + (f": {p['desc']}" if p.get("desc") else "") for p in items]
+        L.append("")
+    L += ["## Pages", f"- [Home and online order]({site}/)", f"- [All products with prices]({site}/products/)", f"- [Bulk spices and masala supply]({site}/bulk-spices/)",
+          f"- [About]({site}/#about)", f"- [Licences and certificates]({site}/#certificates)", f"- [Contact]({site}/#contact)", ""]
+    write("llms.txt", "\n".join(L))
+
+    # Home page: refresh the plain product links that search engines and AI tools read without running scripts
+    home = os.path.join(ROOT, "index.html")
+    if os.path.exists(home):
+        page = open(home, encoding="utf-8").read()
+        m = re.search(r"<!--products:start-->.*?<!--products:end-->", page, re.S)
+        if m:
+            links = "".join(f'<article class="tile"><a class="nm" href="products/{p["slug"]}/">{e(p["name"])}</a>' +
+                            (f'<span class="hn" lang="hi">{e(p["hindi"])}</span>' if p.get("hindi") else "") +
+                            (f'<span class="hn">{e(p["desc"])}</span>' if p.get("desc") else "") + "</article>" for p in products)
+            new = page[:m.start()] + "<!--products:start-->" + links + "<!--products:end-->" + page[m.end():]
+            if new != page:
+                with open(home, "w", encoding="utf-8") as f: f.write(new)
 
     # remove pages of products that are no longer live (only pages this script made earlier)
     made = list(state)

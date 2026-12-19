@@ -211,3 +211,22 @@ It reads the same Google Sheet as the shop, so there is nothing extra to update.
 - **Download Brochure** button → choose **Save as PDF** to get an A4 file to send on WhatsApp or print. The shop page links here with a "Download Brochure" button under the main heading and in the footer.
 - Up to 3 products per A4 page; each category starts on a new page.
 - Do not start any new column name with Category, Product, Hindi, Description, Pack, Price, Image, Full Photo, Special, Search or Show – the website reads columns by these words.
+
+---
+
+## Version 3 – new design (December 2026)
+
+| Page | Link | What it shows |
+|---|---|---|
+| Home | `yoursite/` | Changing spice header, Call / WhatsApp / Email / Catalogue buttons, products with cart |
+| About Us | `yoursite/#about` | About BNG Foods and "Why choose BNG Foods" |
+| Bulk Orders | `yoursite/#bulk` | Pick items + quantity → enquiry opens in WhatsApp. "Other" opens a text box |
+| Behind the Masala | `yoursite/#gallery` | Photos, videos, reels (Gallery tab of the sheet) |
+| Licences | `yoursite/#certificates` | FSSAI, GST, Udyam, Gumasta with View / Verify buttons |
+| Careers | `yoursite/#careers` | Jobs from the Careers tab, apply on WhatsApp |
+| Contact | `yoursite/#contact` | Phone, WhatsApp, email, address with directions |
+
+New in the Google Sheet (all optional):
+- **Settings → Catalogue Link**: where every "Download Catalogue" button goes (`brochure/`, a PDF file name in `images`, or any https:// link).
+- **Products → Show in Header (Yes/No)** and **Header Photo**: leave empty to keep the 4 standard header slides (set in `store.json` → `heroSlides`).
+- **WhatsApp Number**: type the 10-digit number; the website adds +91 itself.
