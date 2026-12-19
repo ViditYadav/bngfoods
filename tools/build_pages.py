@@ -165,6 +165,7 @@ footer a{color:#fff}footer p{margin:6px 0}footer .links a{margin-right:14px;disp
 """
 
 def page(depth, title, desc, canonical, body, ld, shop, og_image=None):
+    desc = clip(desc)
     up = "../" * depth
     site = shop.get("siteUrl", "").rstrip("/")
     ogi = og_image or (site + "/images/og-image.jpg")
@@ -248,6 +249,25 @@ def card(p, up):
     lo = min(pk[1] for pk in p["packs"])
     return f'<a class="card" href="{up}products/{p["slug"]}/">{pic}<b>{e(p["name"])}</b><span lang="hi">{e(p.get("hindi",""))}</span><br><span>From {inr(lo)}</span></a>'
 
+
+TITLE_MAX, DESC_MAX = 60, 155
+
+def fit_title(*options):
+    """First option that fits search engines' title limit (Bing/Google ~60 chars)."""
+    for t in options:
+        if len(t) <= TITLE_MAX: return t
+    return options[-1][:TITLE_MAX].rstrip(" -–|,")
+
+def clip(text, n=DESC_MAX):
+    """Shorten a meta description at a word boundary."""
+    text = " ".join(text.split())
+    if len(text) <= n: return text
+    head = text[:n]
+    end = head.rfind(". ")
+    if end >= 90: return head[:end + 1]          # stop at the last full sentence
+    cut = text[:n - 1].rsplit(" ", 1)[0].rstrip(" ,;:–-")
+    return cut + "…"
+
 # ---------------------------------------------------------------- pages
 def product_page(p, shop, by_cat):
     site = shop["siteUrl"].rstrip("/"); up = "../../"
@@ -256,10 +276,10 @@ def product_page(p, shop, by_cat):
     bulk = [pk for pk in p["packs"] if (grams(pk[0]) or 0) >= 5000]
     hi = f" ({p['hindi']})" if p.get("hindi") else ""
     area = (shop.get("address") or {}).get("district", "")
-    title = f"{p['name']}{hi} – Manufacturer & Bulk Supplier | {shop['name']}"
-    if len(title) > 75: title = f"{p['name']} – Manufacturer & Bulk Supplier | {shop['name']}"
-    desc = f"{p.get('desc','').rstrip('.')}. Available in {', '.join(sizes)}" + (" incl. bulk bags" if bulk else "") + \
-           f". Factory-direct from {shop['name']}, spice powder manufacturer and bulk masala supplier. Order online or on WhatsApp."
+    n, b = p['name'], shop['name']
+    title = fit_title(f"{n} Manufacturer and Bulk Supplier | {b}", f"{n} – Bulk Supplier | {b}", f"{n} | {b}")
+    desc = f"{p.get('desc','').rstrip('.')}. Packs: {', '.join(sizes)}" + (" (bulk bags)" if bulk else "") + \
+           f". Factory-direct from {shop['name']}. Order online or on WhatsApp."
     im = first_img(p)
     pic = f'<div class="pic"><img src="{up}{e(im)}" alt="{e(p["name"])} – {e(shop["name"])}" width="340" height="340"></div>' if im else f'<div class="pic ph" lang="hi">{e(p.get("hindi") or p["name"])}</div>'
     rows = "".join(f"<tr><td>{e(pk[0])}</td><td class='p'>{inr(pk[1])}</td></tr>" for pk in p["packs"])
@@ -309,7 +329,7 @@ def category_page(cat, items, shop):
     url = f"{site}/products/{cs}/"
     area = (shop.get("address") or {}).get("district", "")
     has_bulk = any((grams(pk[0]) or 0) >= 5000 for p in items for pk in p["packs"])
-    title = f"{cat} Manufacturer & Bulk Supplier – Retail & Wholesale | {shop['name']}"
+    title = fit_title(f"{cat} Manufacturer and Bulk Supplier | {shop['name']}", f"{cat} – Retail and Bulk | {shop['name']}", f"{cat} | {shop['name']}")
     names = ", ".join(p["name"] for p in items[:6])
     desc = f"{cat} from {shop['name']}: {names}. Factory-direct from the manufacturer" + (", in retail packs and bulk bags." if has_bulk else ".")
     body = f"""
@@ -329,7 +349,7 @@ def all_products_page(by_cat, shop):
     url = f"{site}/products/"
     area = (shop.get("address") or {}).get("district", "")
     total = sum(len(v) for v in by_cat.values())
-    title = f"Spice Powders & Masala Products – Manufacturer & Bulk Supplier | {shop['name']}"
+    title = fit_title(f"Spice and Masala Products – Retail and Bulk | {shop['name']}", f"All Products | {shop['name']}")
     desc = f"All {shop['name']} products: " + ", ".join(by_cat) + f". Spice powder manufacturer and bulk masala supplier – retail packs and bulk supply."
     secs = "".join(f'<h2><a href="{up}products/{slug(c)}/" style="text-decoration:none">{e(c)}</a></h2><div class="grid">' +
                    "".join(card(p, up).replace('href="../products/', 'href="../products/') for p in items) + "</div>" for c, items in by_cat.items())
@@ -350,7 +370,7 @@ def bulk_page(products, shop):
     bulk_items = [(p, [pk for pk in p["packs"] if (grams(pk[0]) or 0) >= 5000]) for p in products]
     bulk_items = [(p, b) for p, b in bulk_items if b]
     sizes = sorted({pk[0] for _, b in bulk_items for pk in b}, key=lambda s: grams(s) or 0) or ["5 kg", "10 kg", "30 kg", "50 kg"]
-    title = f"Bulk Masala Supplier & Spice Powder Manufacturer – Wholesale | {shop['name']}"
+    title = fit_title(f"Bulk Masala and Spice Powder Supplier | {shop['name']}", f"Bulk Spices | {shop['name']}")
     desc = f"Factory-direct bulk spices and masala from {shop['name']}: " + \
            ", ".join(p["name"] for p, _ in bulk_items[:5]) + f". Bags of {', '.join(sizes)}. GST invoice. Private label on request."
     rows = "".join(f"<tr><td><a href='{up}products/{p['slug']}/'>{e(p['name'])}</a><br><span lang='hi' style='color:#7b6a58;font-size:13px'>{e(p.get('hindi',''))}</span></td>"
