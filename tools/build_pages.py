@@ -253,7 +253,7 @@ def footer(depth, shop):
   <p>{e(address_line(shop))}{(' · <a href="' + e((shop.get('address') or {}).get('mapsUrl')) + '">Get directions</a>') if (shop.get('address') or {}).get('mapsUrl') else ''}</p>
   {'<p>' + ' · '.join(x for x in ['Open 24 hours, all 7 days' if shop.get('open247') else '', 'Delivery all over India' if shop.get('deliversAllIndia') else ''] if x) + '</p>' if shop.get('open247') or shop.get('deliversAllIndia') else ''}
   <p><a href="tel:+{e(tel)}">{e(shop.get('phoneDisplay',''))}</a> · <a href="mailto:{e(shop.get('email',''))}">{e(shop.get('email',''))}</a> · <a href="https://wa.me/{e(shop['whatsapp'])}">WhatsApp</a></p>
-  <p class="links"><a href="{up}">Shop online</a><a href="{up}products/">All products</a>{links}<a href="{up}bulk-spices/">Bulk spices</a><a href="{up}#certificates">Licences</a></p>
+  <p class="links"><a href="{up}">Shop online</a><a href="{up}products/">All products</a>{links}<a href="{up}bulk-spices/">Bulk spices</a><a href="{up}blog/">Blog &amp; Guides</a><a href="{up}#certificates">Licences</a></p>
   {('<p class="links">Follow us: ' + ''.join(f'<a href="{e(u)}" target="_blank" rel="me noopener">{l}</a>' for _, l, u in social(shop)) + '</p>') if social(shop) else ''}
   <p style="font-size:12px;color:#b99b7a">{shop['_lic']}</p>
 </div></footer>"""
@@ -547,6 +547,135 @@ def bulk_page(products, shop):
           crumbs_ld([("Home", "/"), ("Bulk spices", "/bulk-spices/")], site), org_ld(shop)]
     return page(1, title, desc, url, body, ld, shop, og_image=og_for("bulk-spices", site), og_alt=f"Bulk spices from {shop['name']} in 5 to 50 kg bags")
 
+# ---------------------------------------------------------------- blog / guides (SEO/AEO content)
+BLOG_POSTS = [
+ {"slug": "how-to-check-pure-haldi-powder-at-home", "date": "2026-12-20", "product": "turmeric-powder",
+  "title": "How to Check Pure Haldi Powder at Home",
+  "hindi": "शुद्ध हल्दी पाउडर कैसे पहचानें",
+  "desc": "Simple home tests to check if haldi (turmeric) powder is pure or mixed with colour, starch or chalk — water test, acid test, smell and colour checks, explained by BNG Foods, Badnagar.",
+  "intro": "Pure haldi powder is one of the most commonly adulterated spices, mixed with starch, chalk powder or artificial yellow colour. These simple home checks, based on FSSAI's DART (Detect Adulteration with Rapid Test) guidance, help you judge quality before you buy in quantity. Home tests are indicative — only a lab test confirms purity — but they catch most common mixing.",
+  "sections": [
+   ("1. The water test", ["Take a glass of warm water and sprinkle a teaspoon of haldi powder on the surface. Do not stir. Pure turmeric slowly settles at the bottom and the water stays mostly clear with a light yellow tint. If the water quickly turns deep yellow or orange and colour streaks spread through it, artificial colour may be present."], []),
+   ("2. The acid test for metanil yellow", ["Mix a pinch of haldi in a little water and add a few drops of lemon juice or vinegar. Pure haldi stays yellow or turns slightly lighter. If it turns pink or magenta, the banned dye metanil yellow may be present — do not use such haldi."], []),
+   ("3. Colour, smell and feel", [], ["Pure haldi is a deep, natural golden-yellow, not a bright lemon or orange-yellow", "It smells earthy and slightly peppery; adulterated powder smells flat or chemical", "Rubbed between fingers, pure haldi feels fine and leaves a yellow stain that washes off with soap; chalky or gritty feel suggests fillers"]),
+   ("4. Buy from a registered manufacturer", ["The surest check is the source. Buy haldi from an FSSAI-registered manufacturer who grinds and packs in their own unit, prints batch and expiry details, and gives a GST invoice for bulk orders. BNG Foods haldi powder is ground and packed at Badnagar, Madhya Pradesh, with no added colour and no preservatives, and a 12-month shelf life."], []),
+  ],
+  "faqs": [("How can I check haldi powder purity at home?", "Sprinkle haldi on warm water without stirring: pure haldi settles and water stays mostly clear, while added colour spreads quickly. Add lemon juice to haldi water: a pink/magenta change suggests metanil yellow dye. Home tests are indicative; lab testing confirms purity."),
+           ("What colour should pure haldi powder be?", "Pure haldi powder is deep golden-yellow with an earthy smell. Very bright lemon-yellow or orange shades can indicate added colour."),
+           ("Where can I buy pure haldi powder in bulk?", "BNG Foods, Badnagar (Ujjain district, MP) supplies haldi powder in 100 g, 200 g and 500 g retail packs and 5–50 kg bulk packing, factory-direct with GST invoice and free samples on request.")]},
+ {"slug": "how-to-check-pure-lal-mirchi-powder", "date": "2026-12-20", "product": "red-chilli-powder",
+  "title": "How to Check Pure Lal Mirchi Powder (and Spot Added Colour)",
+  "hindi": "शुद्ध लाल मिर्ची पाउडर कैसे पहचानें",
+  "desc": "Home tests for pure lal mirchi (red chilli) powder: water test for brick powder and added colour, rub test, smell and heat checks — by BNG Foods, Badnagar, Madhya Pradesh.",
+  "intro": "Lal mirchi powder gives food its colour and heat, which makes it a target for mixing with brick powder, husk, starch and artificial red colour. These home checks help households, hotels and bulk buyers judge whether mirchi powder is pure. They are indicative only — a lab test is the final proof.",
+  "sections": [
+   ("1. The water test", ["Sprinkle a teaspoon of mirchi powder on a glass of water and leave it undisturbed for 10–15 minutes. Pure chilli powder floats and slowly releases a light natural tint. Brick powder or sand sinks quickly to the bottom as gritty sediment, and artificial colour dissolves fast, turning the water bright red."], []),
+   ("2. The rub test", ["Rub a pinch of powder between your fingers. Pure mirchi feels slightly oily from natural chilli oils and the colour is even. A dry, gritty or sandy feel suggests brick powder or husk mixing."], []),
+   ("3. Smell, colour and heat", [], ["Pure mirchi powder smells sharp and pungent, not musty or chemical", "Natural colour is deep red, not fluorescent or unnaturally bright", "Heat should build evenly; BNG Foods mirchi is hot heat level, ground from selected dried red chillies with no added colour"]),
+   ("4. For bulk buyers", ["Hotels, caterers and wholesalers should ask for a free sample before a bulk order, check the FSSAI licence and GST invoice, and confirm shelf life — BNG Foods mirchi powder has a 12-month shelf life and is supplied in 5, 10, 30 and 50 kg bulk packing from Badnagar, Madhya Pradesh."], []),
+  ],
+  "faqs": [("How do I check if lal mirchi powder has added colour?", "Sprinkle it on water and wait 10–15 minutes. Artificial colour dissolves quickly and turns water bright red; brick powder sinks as gritty sediment. Pure mirchi floats and tints water only lightly."),
+           ("Why does some mirchi powder look very bright red?", "Unnaturally bright or fluorescent red can indicate artificial colour. Pure mirchi powder is deep natural red with a sharp, pungent smell."),
+           ("Where can I buy pure lal mirchi powder in bulk?", "BNG Foods, Badnagar (Ujjain district, MP) supplies lal mirchi powder — regular and Maharaj Ji Special (Patna quality) — in retail packs and 5–50 kg bulk packing, factory-direct with GST invoice.")]},
+ {"slug": "haldi-doodh-turmeric-milk-recipe", "date": "2026-12-20", "product": "turmeric-powder", "recipe": True,
+  "title": "Haldi Doodh Recipe: Traditional Turmeric Milk",
+  "hindi": "हल्दी दूध रेसिपी",
+  "desc": "Easy haldi doodh (turmeric milk) recipe with pure haldi powder, black pepper and ginger — ingredients, method and tips from BNG Foods, Badnagar.",
+  "intro": "Haldi doodh, or turmeric milk, is India's traditional warm drink for cold evenings and seasonal changes. The secret is pure haldi powder and a pinch of black pepper, which helps the body absorb curcumin, turmeric's active compound.",
+  "sections": [
+   ("Ingredients (1 glass)", [], ["1 glass (250 ml) milk", "1/2 teaspoon BNG Foods haldi (turmeric) powder", "A pinch of black pepper powder", "1/2 teaspoon grated ginger (optional)", "Honey or jaggery to taste (optional)"]),
+   ("Method", ["Warm the milk in a pan on low heat. Whisk in haldi powder, black pepper and ginger so no lumps form. Simmer gently for 3–4 minutes without boiling hard. Strain if you used fresh ginger, sweeten if you like, and drink warm."], []),
+   ("Tips", [], ["Use pure haldi with no added colour — the drink should be golden, not orange", "A little ghee or coconut oil also helps curcumin absorption", "Drink at night during winter or when you feel a cold coming on"]),
+  ],
+  "faqs": [("How much haldi powder should I use in haldi doodh?", "Half a teaspoon of haldi powder per glass of milk is enough. Add a pinch of black pepper to help curcumin absorption."),
+           ("Can I make haldi doodh without milk?", "Yes, use water or plant-based milk, simmered with haldi, ginger and black pepper, sweetened with honey or jaggery.")]},
+ {"slug": "dhaba-style-dal-tadka-recipe", "date": "2026-12-20", "product": "whole-red-chilli", "recipe": True,
+  "title": "Dhaba-Style Dal Tadka Recipe with Sabut Lal Mirch",
+  "hindi": "ढाबा स्टाइल दाल तड़का रेसिपी",
+  "desc": "Dhaba-style dal tadka recipe using whole red chilli, haldi and dhaniya powder — ingredients and step-by-step method from BNG Foods, Badnagar.",
+  "intro": "The smoky, ghee-rich tadka is what makes dhaba dal unforgettable. Whole red chillies (sabut lal mirch) bloomed in hot ghee give colour, aroma and a hot kick that powder alone cannot.",
+  "sections": [
+   ("Ingredients (serves 4)", [], ["1 cup arhar (toor) dal, washed", "1/2 teaspoon BNG Foods haldi powder", "1 teaspoon BNG Foods dhaniya powder", "1/2 teaspoon BNG Foods lal mirchi powder", "2–3 BNG Foods whole red chillies (sabut lal mirch)", "1 teaspoon cumin seeds, 4–5 garlic cloves sliced", "1 onion and 1 tomato, chopped", "2 tablespoons ghee, salt to taste, fresh coriander"]),
+   ("Method", ["Pressure-cook dal with haldi, salt and 3 cups water for 3–4 whistles. In a pan, heat ghee, add cumin and whole red chillies, then garlic until golden. Add onion, cook till soft, add tomato, dhaniya powder and mirchi powder, and cook till ghee separates. Pour this tadka over the dal, simmer 2 minutes, garnish with coriander and serve hot with rice or roti."], []),
+   ("Tips", [], ["Add whole chillies to hot ghee first — they release colour and aroma into the fat", "For extra smokiness, give a final small tadka of ghee, garlic and one whole chilli just before serving", "BNG Foods mirchi is hot, so adjust mirchi powder to your taste"]),
+  ],
+  "faqs": [("Why use whole red chilli in tadka instead of powder?", "Whole red chillies bloomed in hot ghee release colour, aroma and a rounded heat, while powder adds direct pungency. Using both gives dhaba-style depth."),
+           ("Which dal is best for dal tadka?", "Arhar (toor) dal is classic; a mix of arhar and masoor also works well and cooks faster.")]},
+ {"slug": "how-to-store-spices-to-keep-fresh", "date": "2026-12-20", "product": "coriander-powder",
+  "title": "How to Store Spices So They Stay Fresh for 12 Months",
+  "hindi": "मसाले ताज़ा रखने के तरीके",
+  "desc": "How to store haldi, mirchi and dhaniya powder and whole spices to protect colour, aroma and heat for their full 12-month shelf life — tips from BNG Foods, Badnagar.",
+  "intro": "Spices lose colour, aroma and heat when exposed to air, moisture, heat and sunlight. Stored correctly, BNG Foods spices keep their quality for their full 12-month shelf life.",
+  "sections": [
+   ("The five rules", [], ["Airtight containers: transfer opened packs to steel or glass jars with tight lids", "Cool and dry: keep away from the stove, steam and direct sunlight", "Dry spoon only: moisture causes clumping and spoilage", "Whole spices last longer than powders — buy powder in pack sizes you finish in 2–3 months", "Label jars with the packing month so older stock is used first"]),
+   ("For shops and bulk buyers", ["Keep bulk bags sealed, off the floor, and away from damp walls. Use first-in-first-out rotation and reseal bags after taking out stock. BNG Foods supplies 5–50 kg bulk packing with a 12-month shelf life from Badnagar, Madhya Pradesh."], []),
+  ],
+  "faqs": [("How long do spice powders stay fresh?", "Stored airtight in a cool, dry place away from sunlight, spice powders keep good colour and aroma for up to 12 months. Whole spices retain aroma even longer."),
+           ("Why does mirchi powder lose colour?", "Exposure to air, moisture and sunlight fades chilli colour and heat. Airtight, dark, dry storage prevents it.")]},
+]
+
+def blog_index_page(shop):
+    site = shop["siteUrl"].rstrip("/"); up = "../"
+    cards = "".join(
+        f'<div class="box"><h2 style="margin-top:4px"><a href="{up}blog/{p["slug"]}/">{e(p["title"])}</a></h2>'
+        f'<p lang="hi">{e(p["hindi"])}</p><p>{e(p["desc"])}</p>'
+        f'<p><a href="{up}blog/{p["slug"]}/">Read more</a></p></div>' for p in BLOG_POSTS)
+    body = f"""
+<nav class="crumbs"><a href="{up}">Home</a> › Blog &amp; Guides</nav>
+<h1>Blog &amp; Guides <small lang="hi">मसाला गाइड और रेसिपी</small></h1>
+<p class="lead">How to check pure haldi and mirchi, store spices correctly, and cook with them — practical guides and recipes from {e(shop['name'])}, Badnagar, Madhya Pradesh.</p>
+{cards}
+"""
+    ld = [{"@context": "https://schema.org", "@type": "Blog", "name": f"{shop['name']} Blog & Guides",
+           "url": site + "/blog/", "publisher": {"@id": site + "/#business"},
+           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{site}/blog/{p['slug']}/",
+                         "datePublished": p["date"]} for p in BLOG_POSTS]},
+          crumbs_ld([("Home", "/"), ("Blog & Guides", "/blog/")], site), org_ld(shop)]
+    return page(1, f"Blog & Guides: Pure Spice Tips and Recipes | {shop['name']}",
+                "Guides to check pure haldi and lal mirchi powder, store spices for 12 months, and recipes like haldi doodh and dal tadka — from BNG Foods, Badnagar.",
+                site + "/blog/", body, ld, shop, og_image=og_for("blog", site), og_alt=f"{shop['name']} blog and spice guides")
+
+def blog_post_page(post, shop, products):
+    site = shop["siteUrl"].rstrip("/"); up = "../../"
+    url = f"{site}/blog/{post['slug']}/"
+    secs = ""
+    for head, paras, bullets in post["sections"]:
+        secs += f"<h2>{e(head)}</h2>" + "".join(f"<p>{e(t)}</p>" for t in paras)
+        if bullets:
+            secs += '<ul class="ticks">' + "".join(f"<li>{e(b)}</li>" for b in bullets) + "</ul>"
+    faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in post["faqs"])
+    rel = next((p for p in products if p["slug"] == post.get("product")), None)
+    rel_html = ""
+    if rel:
+        rel_html = (f'<div class="box"><h2 style="margin-top:4px">Buy {e(rel["name"])} factory-direct</h2>'
+                    f'<p>{e(rel.get("desc",""))} Packs: {e(", ".join(pk[0] for pk in rel["packs"]))}. '
+                    f'No added colour, no preservatives, 12-month shelf life.</p>'
+                    f'<div class="acts"><a class="btn btn-red" href="{up}products/{rel["slug"]}/">View {e(rel["name"])}</a>'
+                    f'<a class="btn btn-wa" href="{e(wa_link(shop, "Namaste " + shop["name"] + ", I want to order " + rel["name"] + "."))}">Order on WhatsApp</a></div></div>')
+    others = "".join(f'<li><a href="{up}blog/{p["slug"]}/">{e(p["title"])}</a></li>' for p in BLOG_POSTS if p is not post)
+    body = f"""
+<nav class="crumbs"><a href="{up}">Home</a> › <a href="{up}blog/">Blog &amp; Guides</a> › {e(post['title'])}</nav>
+<h1>{e(post['title'])}<small lang="hi">{e(post['hindi'])}</small></h1>
+<p class="lead">{e(post['intro'])}</p>
+{secs}
+{rel_html}
+<h2>Frequently asked questions</h2>
+{faq_html}
+<h2>More guides and recipes</h2>
+<ul class="ticks">{others}</ul>
+"""
+    ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": post["title"],
+           "alternativeHeadline": post["hindi"], "description": post["desc"], "url": url,
+           "datePublished": post["date"], "dateModified": TODAY, "inLanguage": ["en-IN", "hi-IN"],
+           "author": {"@id": site + "/#business"}, "publisher": {"@id": site + "/#business"},
+           "mainEntityOfPage": url, "image": site + "/images/og-image.jpg"},
+          {"@context": "https://schema.org", "@type": "FAQPage",
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in post["faqs"]]},
+          crumbs_ld([("Home", "/"), ("Blog & Guides", "/blog/"), (post["title"], f"/blog/{post['slug']}/")], site),
+          org_ld(shop)]
+    return page(2, fit_title(f"{post['title']} | {shop['name']}", post["title"]), clip(post["desc"]), url, body, ld, shop,
+                og_image=og_for("blog-" + post["slug"], site), og_alt=post["title"])
+
 # ---------------------------------------------------------------- build
 def main():
     store, shop, products, source = load()
@@ -584,11 +713,14 @@ def main():
     for p in products:
         write(f"products/{p['slug']}/index.html", product_page(p, shop, by_cat))
     write("bulk-spices/index.html", bulk_page(products, shop))
+    write("blog/index.html", blog_index_page(shop))
+    for post in BLOG_POSTS:
+        write(f"blog/{post['slug']}/index.html", blog_post_page(post, shop, products))
 
     def lm(u):
         rel = (u.strip("/") + "/index.html") if u != "/" else None
         return state.get(rel, {}).get("lastmod", TODAY) if rel else TODAY
-    urls = [("/", "1.0"), ("/products/", "0.8"), ("/bulk-spices/", "0.9")] + [(f"/products/{slug(c)}/", "0.8") for c in cats] + [(f"/products/{p['slug']}/", "0.7") for p in products] + [("/brochure/", "0.6")]
+    urls = [("/", "1.0"), ("/products/", "0.8"), ("/bulk-spices/", "0.9")] + [(f"/products/{slug(c)}/", "0.8") for c in cats] + [(f"/products/{p['slug']}/", "0.7") for p in products] + [("/blog/", "0.7")] + [(f"/blog/{post['slug']}/", "0.6") for post in BLOG_POSTS] + [("/brochure/", "0.6")]
     home_lm = max([v["lastmod"] for v in state.values()] + ["2000-01-01"])
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{site}{u}</loc><lastmod>{home_lm if u in ('/', '/brochure/') else lm(u)}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n")
@@ -616,7 +748,8 @@ def main():
         L.append(f"## {c}")
         L += [f"- [{p['name']}" + (f" ({p['hindi']})" if p.get("hindi") else "") + f"]({site}/products/{p['slug']}/)" + (f": {p['desc']}" if p.get("desc") else "") for p in items]
         L.append("")
-    L += ["## Pages", f"- [Home and online order]({site}/)", f"- [All products with prices]({site}/products/)", f"- [Bulk spices and masala supply]({site}/bulk-spices/)",
+    L += ["## Guides and recipes"] + [f"- [{post['title']}]({site}/blog/{post['slug']}/): {post['desc']}" for post in BLOG_POSTS] + [""]
+    L += ["## Pages", f"- [Blog and guides]({site}/blog/)", f"- [Home and online order]({site}/)", f"- [All products with prices]({site}/products/)", f"- [Bulk spices and masala supply]({site}/bulk-spices/)",
           f"- [About]({site}/#about)", f"- [Licences and certificates]({site}/#certificates)", f"- [Contact]({site}/#contact)", ""]
     write("llms.txt", "\n".join(L))
 
