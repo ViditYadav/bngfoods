@@ -254,7 +254,7 @@ def footer(depth, shop):
   <p>{e(address_line(shop))}{(' · <a href="' + e((shop.get('address') or {}).get('mapsUrl')) + '">Get directions</a>') if (shop.get('address') or {}).get('mapsUrl') else ''}</p>
   {'<p>' + ' · '.join(x for x in ['Open 24 hours, all 7 days' if shop.get('open247') else '', 'Delivery all over India' if shop.get('deliversAllIndia') else ''] if x) + '</p>' if shop.get('open247') or shop.get('deliversAllIndia') else ''}
   <p><a href="tel:+{e(tel)}">{e(shop.get('phoneDisplay',''))}</a> · <a href="mailto:{e(shop.get('email',''))}">{e(shop.get('email',''))}</a> · <a href="https://wa.me/{e(shop['whatsapp'])}?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20BNG%20Foods%20%F0%9F%99%8F%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20%E0%A4%B6%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A7%20%E0%A4%AE%E0%A4%B8%E0%A4%BE%E0%A4%B2%E0%A5%8B%E0%A4%82%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%2C%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%AD%E0%A5%87%E0%A4%9C%E0%A4%BF%E0%A4%8F%E0%A5%A4">WhatsApp</a></p>
-  <p class="links"><a href="{up}">Shop online</a><a href="{up}products/">All products</a>{links}<a href="{up}bulk-spices/">Bulk spices</a><a href="{up}blog/">Blog &amp; Guides</a><a href="{up}hi/blog/" lang="hi">हिंदी ब्लॉग</a><a href="{up}#certificates">Licences</a></p>
+  <p class="links"><a href="{up}">Shop online</a><a href="{up}products/">All products</a>{links}<a href="{up}bulk-spices/">Bulk spices</a><a href="{up}blog/" lang="hi">ब्लॉग और गाइड</a><a href="{up}en/blog/">English Blog</a><a href="{up}#certificates">Licences</a></p>
   {('<p class="links">Follow us: ' + ''.join(f'<a href="{e(u)}" target="_blank" rel="me noopener">{l}</a>' for _, l, u in social(shop)) + '</p>') if social(shop) else ''}
   <p style="font-size:12px;color:#b99b7a">{shop['_lic']}</p>
 </div></footer>"""
@@ -555,16 +555,15 @@ BLOG_POSTS = [
  {"slug": "how-to-check-pure-haldi-powder-at-home", "date": "2026-12-20", "product": "turmeric-powder",
   "title": "How to Check Pure Haldi Powder at Home",
   "hindi": "शुद्ध हल्दी पाउडर कैसे पहचानें",
-  "desc": "Simple home tests to check if haldi (turmeric) powder is pure or mixed with colour, starch or chalk — water test, acid test, smell and colour checks, explained by BNG Foods, Badnagar.",
+  "desc": "Simple home tests to check if haldi (turmeric) powder is pure or mixed with colour, starch or chalk — water test, smell and colour checks, explained by BNG Foods, Badnagar.",
   "intro": "Pure haldi powder is one of the most commonly adulterated spices, mixed with starch, chalk powder or artificial yellow colour. These simple home checks, based on FSSAI's DART (Detect Adulteration with Rapid Test) guidance, help you judge quality before you buy in quantity. Home tests are indicative — only a lab test confirms purity — but they catch most common mixing.",
   "sections": [
    ("1. The water test", ["Take a glass of warm water and sprinkle a teaspoon of haldi powder on the surface. Do not stir. Pure turmeric slowly settles at the bottom and the water stays mostly clear with a light yellow tint. If the water quickly turns deep yellow or orange and colour streaks spread through it, artificial colour may be present."], []),
-   ("2. The acid test for metanil yellow", ["Mix a pinch of haldi in a little water and add a few drops of lemon juice or vinegar. Pure haldi stays yellow or turns slightly lighter. If it turns pink or magenta, the banned dye metanil yellow may be present — do not use such haldi."], []),
-   ("3. Colour, smell and feel", [], ["Pure haldi is a deep, natural golden-yellow, not a bright lemon or orange-yellow", "It smells earthy and slightly peppery; adulterated powder smells flat or chemical", "Rubbed between fingers, pure haldi feels fine and leaves a yellow stain that washes off with soap; chalky or gritty feel suggests fillers"]),
+   ("2. Colour, smell and feel", [], ["Pure haldi is a deep, natural golden-yellow, not a bright orange-yellow", "It smells earthy and slightly peppery; adulterated powder smells flat or chemical", "Rubbed between fingers, pure haldi feels fine and leaves a yellow stain that washes off with soap; chalky or gritty feel suggests fillers"]),
    ("4. Buy from a registered manufacturer", ["The surest check is the source. Buy haldi from an FSSAI-registered manufacturer who grinds and packs in their own unit, prints batch and expiry details, and gives a GST invoice for bulk orders. BNG Foods haldi powder is ground and packed at Badnagar, Madhya Pradesh, with no added colour and no preservatives, and a 12-month shelf life."], []),
   ],
-  "faqs": [("How can I check haldi powder purity at home?", "Sprinkle haldi on warm water without stirring: pure haldi settles and water stays mostly clear, while added colour spreads quickly. Add lemon juice to haldi water: a pink/magenta change suggests metanil yellow dye. Home tests are indicative; lab testing confirms purity."),
-           ("What colour should pure haldi powder be?", "Pure haldi powder is deep golden-yellow with an earthy smell. Very bright lemon-yellow or orange shades can indicate added colour."),
+  "faqs": [("How can I check haldi powder purity at home?", "Sprinkle haldi on warm water without stirring: pure haldi settles and water stays mostly clear, while added colour spreads quickly. Home tests are indicative; lab testing confirms purity."),
+           ("What colour should pure haldi powder be?", "Pure haldi powder is deep golden-yellow with an earthy smell. Very bright yellow or orange shades can indicate added colour."),
            ("Where can I buy pure haldi powder in bulk?", "BNG Foods, Badnagar (Ujjain district, MP) supplies haldi powder in 100 g, 200 g and 500 g retail packs and 5–50 kg bulk packing, factory-direct with GST invoice and free samples on request.")]},
  {"slug": "how-to-check-pure-lal-mirchi-powder", "date": "2026-12-20", "product": "red-chilli-powder",
   "title": "How to Check Pure Lal Mirchi Powder (and Spot Added Colour)",
@@ -618,30 +617,30 @@ BLOG_POSTS = [
 ]
 
 def blog_index_page(shop):
-    site = shop["siteUrl"].rstrip("/"); up = "../"
+    site = shop["siteUrl"].rstrip("/"); up = "../../"
     cards = "".join(
-        f'<div class="box"><h2 style="margin-top:4px"><a href="{up}blog/{p["slug"]}/">{e(p["title"])}</a></h2>'
+        f'<div class="box"><h2 style="margin-top:4px"><a href="{up}en/blog/{p["slug"]}/">{e(p["title"])}</a></h2>'
         f'<p lang="hi">{e(p["hindi"])}</p><p>{e(p["desc"])}</p>'
-        f'<p><a href="{up}blog/{p["slug"]}/">Read more</a></p></div>' for p in BLOG_POSTS)
+        f'<p><a href="{up}en/blog/{p["slug"]}/">Read more</a></p></div>' for p in BLOG_POSTS)
     body = f"""
 <nav class="crumbs"><a href="{up}">Home</a> › Blog &amp; Guides</nav>
 <h1>Blog &amp; Guides <small lang="hi">मसाला गाइड और रेसिपी</small></h1>
-<p class="lead">How to check pure haldi and mirchi, store spices correctly, and cook with them — practical guides and recipes from {e(shop['name'])}, Badnagar, Madhya Pradesh. <a href="{up}hi/blog/" lang="hi">हिंदी में पढ़ें</a></p>
+<p class="lead">How to check pure haldi and mirchi, store spices correctly, and cook with them — practical guides and recipes from {e(shop['name'])}, Badnagar, Madhya Pradesh. <a href="{up}blog/" lang="hi">हिंदी में पढ़ें</a></p>
 {cards}
 """
     ld = [{"@context": "https://schema.org", "@type": "Blog", "name": f"{shop['name']} Blog & Guides",
-           "url": site + "/blog/", "publisher": {"@id": site + "/#business"},
-           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{site}/blog/{p['slug']}/",
+           "url": site + "/en/blog/", "publisher": {"@id": site + "/#business"},
+           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{site}/en/blog/{p['slug']}/",
                          "datePublished": p["date"]} for p in BLOG_POSTS]},
-          crumbs_ld([("Home", "/"), ("Blog & Guides", "/blog/")], site), org_ld(shop)]
-    return page(1, f"Blog & Guides: Pure Spice Tips and Recipes | {shop['name']}",
+          crumbs_ld([("Home", "/"), ("Blog & Guides", "/en/blog/")], site), org_ld(shop)]
+    return page(2, f"Blog & Guides: Pure Spice Tips and Recipes | {shop['name']}",
                 "Guides to check pure haldi and lal mirchi powder, store spices for 12 months, and recipes like haldi doodh and dal tadka — from BNG Foods, Badnagar.",
-                site + "/blog/", body, ld, shop, og_image=og_for("blog", site), og_alt=f"{shop['name']} blog and spice guides",
-                alternates=[("en-IN", site + "/blog/"), ("hi-IN", site + "/hi/blog/"), ("x-default", site + "/blog/")])
+                site + "/en/blog/", body, ld, shop, og_image=og_for("blog", site), og_alt=f"{shop['name']} blog and spice guides",
+                alternates=[("hi-IN", site + "/blog/"), ("en-IN", site + "/en/blog/"), ("x-default", site + "/blog/")])
 
 def blog_post_page(post, shop, products):
-    site = shop["siteUrl"].rstrip("/"); up = "../../"
-    url = f"{site}/blog/{post['slug']}/"
+    site = shop["siteUrl"].rstrip("/"); up = "../../../"
+    url = f"{site}/en/blog/{post['slug']}/"
     secs = ""
     for head, paras, bullets in post["sections"]:
         secs += f"<h2>{e(head)}</h2>" + "".join(f"<p>{e(t)}</p>" for t in paras)
@@ -656,11 +655,11 @@ def blog_post_page(post, shop, products):
                     f'No added colour, no preservatives, 12-month shelf life.</p>'
                     f'<div class="acts"><a class="btn btn-red" href="{up}products/{rel["slug"]}/">View {e(rel["name"])}</a>'
                     f'<a class="btn btn-wa" href="{e(wa_link(shop, "Namaste " + shop["name"] + ", I want to order " + rel["name"] + "."))}">Order on WhatsApp</a></div></div>')
-    others = "".join(f'<li><a href="{up}blog/{p["slug"]}/">{e(p["title"])}</a></li>' for p in BLOG_POSTS if p is not post)
+    others = "".join(f'<li><a href="{up}en/blog/{p["slug"]}/">{e(p["title"])}</a></li>' for p in BLOG_POSTS if p is not post)
     body = f"""
-<nav class="crumbs"><a href="{up}">Home</a> › <a href="{up}blog/">Blog &amp; Guides</a> › {e(post['title'])}</nav>
+<nav class="crumbs"><a href="{up}">Home</a> › <a href="{up}en/blog/">Blog &amp; Guides</a> › {e(post['title'])}</nav>
 <h1>{e(post['title'])}<small lang="hi">{e(post['hindi'])}</small></h1>
-<p class="lead">{e(post['intro'])} <a href="{up}hi/blog/{post['slug']}/" lang="hi">हिंदी में पढ़ें</a></p>
+<p class="lead">{e(post['intro'])} <a href="{up}blog/{post['slug']}/" lang="hi">हिंदी में पढ़ें</a></p>
 {secs}
 {rel_html}
 <h2>Frequently asked questions</h2>
@@ -675,9 +674,9 @@ def blog_post_page(post, shop, products):
            "mainEntityOfPage": url, "image": site + "/images/og-image.jpg"},
           {"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in post["faqs"]]},
-          crumbs_ld([("Home", "/"), ("Blog & Guides", "/blog/"), (post["title"], f"/blog/{post['slug']}/")], site),
+          crumbs_ld([("Home", "/"), ("Blog & Guides", "/en/blog/"), (post["title"], f"/en/blog/{post['slug']}/")], site),
           org_ld(shop)]
-    return page(2, fit_title(f"{post['title']} | {shop['name']}", post["title"]), clip(post["desc"]), url, body, ld, shop,
+    return page(3, fit_title(f"{post['title']} | {shop['name']}", post["title"]), clip(post["desc"]), url, body, ld, shop,
                 og_image=og_for("blog-" + post["slug"], site), og_alt=post["title"],
                 alternates=blog_alternates(site, post["slug"]))
 
@@ -685,16 +684,15 @@ def blog_post_page(post, shop, products):
 BLOG_POSTS_HI = {
  "how-to-check-pure-haldi-powder-at-home": {
   "title": "शुद्ध हल्दी पाउडर कैसे पहचानें — घर पर आसान टेस्ट",
-  "desc": "घर पर शुद्ध हल्दी पाउडर पहचानने के आसान टेस्ट — पानी टेस्ट, नींबू टेस्ट, रंग और खुशबू की जांच। BNG Foods, बड़नगर (मध्य प्रदेश) द्वारा जानकारी।",
+  "desc": "घर पर शुद्ध हल्दी पाउडर पहचानने के आसान टेस्ट — पानी टेस्ट, रंग और खुशबू की जांच। BNG Foods, बड़नगर (मध्य प्रदेश) द्वारा जानकारी।",
   "intro": "हल्दी पाउडर में सबसे ज़्यादा मिलावट होती है — स्टार्च, चाक पाउडर या कृत्रिम पीला रंग मिलाया जाता है। FSSAI के DART टेस्ट पर आधारित ये घरेलू जांच आपको गुणवत्ता समझने में मदद करेंगी। घरेलू टेस्ट केवल संकेत देते हैं, पक्की जांच लैब टेस्ट से ही होती है, लेकिन ज़्यादातर मिलावट इनसे पकड़ में आ जाती है।",
   "sections": [
    ("1. पानी टेस्ट", ["एक गिलास गुनगुने पानी पर एक चम्मच हल्दी पाउडर छिड़कें, हिलाएं नहीं। शुद्ध हल्दी धीरे-धीरे नीचे बैठ जाती है और पानी लगभग साफ रहता है, हल्का पीला रंग आता है। अगर पानी तुरंत गहरा पीला या नारंगी हो जाए और रंग की धारियां फैलने लगें, तो कृत्रिम रंग मिला हो सकता है।"], []),
-   ("2. नींबू टेस्ट (मेटानिल येलो जांच)", ["थोड़ी हल्दी पानी में मिलाकर नींबू का रस या सिरका डालें। शुद्ध हल्दी पीली रहती है या हल्की पड़ जाती है। अगर रंग गुलाबी या मैजेंटा हो जाए तो प्रतिबंधित रंग मेटानिल येलो हो सकता है — ऐसी हल्दी बिल्कुल न खाएं।"], []),
-   ("3. रंग, खुशबू और स्पर्श", [], ["शुद्ध हल्दी का रंग गहरा प्राकृतिक सुनहरा-पीला होता है, चमकीला नींबू-पीला या नारंगी नहीं", "खुशबू मिट्टी जैसी और हल्की तीखी होती है; मिलावटी पाउडर में खुशबू कम या केमिकल जैसी होती है", "उंगलियों में रगड़ने पर शुद्ध हल्दी मुलायम लगती है और पीला रंग छोड़ती है जो साबुन से धुल जाता है; चाक जैसा या किरकिरा लगना मिलावट का संकेत है"]),
+   ("2. रंग, खुशबू और स्पर्श", [], ["शुद्ध हल्दी का रंग गहरा प्राकृतिक सुनहरा-पीला होता है, चमकीला पीला या नारंगी नहीं", "खुशबू मिट्टी जैसी और हल्की तीखी होती है; मिलावटी पाउडर में खुशबू कम या केमिकल जैसी होती है", "उंगलियों में रगड़ने पर शुद्ध हल्दी मुलायम लगती है और पीला रंग छोड़ती है जो साबुन से धुल जाता है; चाक जैसा या किरकिरा लगना मिलावट का संकेत है"]),
    ("4. पंजीकृत निर्माता से खरीदें", ["सबसे पक्की जांच सही स्रोत है। FSSAI पंजीकृत निर्माता से हल्दी लें जो अपनी यूनिट में पीसकर पैक करता हो और थोक ऑर्डर पर GST बिल देता हो। BNG Foods हल्दी पाउडर बड़नगर, मध्य प्रदेश में बिना रंग और बिना प्रिज़र्वेटिव के बनाया जाता है, शेल्फ लाइफ 12 महीने है।"], []),
   ],
-  "faqs": [("घर पर हल्दी पाउडर की शुद्धता कैसे जांचें?", "गुनगुने पानी पर हल्दी छिड़कें, हिलाएं नहीं: शुद्ध हल्दी नीचे बैठती है और पानी साफ रहता है, मिला हुआ रंग तुरंत फैलता है। हल्दी के पानी में नींबू डालने पर गुलाबी रंग मेटानिल येलो का संकेत है।"),
-           ("शुद्ध हल्दी पाउडर का रंग कैसा होना चाहिए?", "शुद्ध हल्दी गहरे सुनहरे-पीले रंग की होती है और खुशबू मिट्टी जैसी होती है। बहुत चमकीला नींबू-पीला या नारंगी रंग मिलावट का संकेत हो सकता है।"),
+  "faqs": [("घर पर हल्दी पाउडर की शुद्धता कैसे जांचें?", "गुनगुने पानी पर हल्दी छिड़कें, हिलाएं नहीं: शुद्ध हल्दी नीचे बैठती है और पानी साफ रहता है, मिला हुआ रंग तुरंत फैलता है।"),
+           ("शुद्ध हल्दी पाउडर का रंग कैसा होना चाहिए?", "शुद्ध हल्दी गहरे सुनहरे-पीले रंग की होती है और खुशबू मिट्टी जैसी होती है। बहुत चमकीला पीला या नारंगी रंग मिलावट का संकेत हो सकता है।"),
            ("थोक में शुद्ध हल्दी पाउडर कहां मिलेगा?", "BNG Foods, बड़नगर (जिला उज्जैन, MP) से हल्दी पाउडर 100 ग्राम, 200 ग्राम, 500 ग्राम पैक और 5–50 किलो थोक पैकिंग में फैक्ट्री-डायरेक्ट मिलता है, GST बिल और मुफ्त सैंपल उपलब्ध है।")]},
  "how-to-check-pure-lal-mirchi-powder": {
   "title": "शुद्ध लाल मिर्ची पाउडर कैसे पहचानें — रंग और मिलावट की जांच",
@@ -744,36 +742,36 @@ BLOG_POSTS_HI = {
 }
 
 def blog_alternates(site, slug):
-    return [("en-IN", f"{site}/blog/{slug}/"), ("hi-IN", f"{site}/hi/blog/{slug}/"),
+    return [("hi-IN", f"{site}/blog/{slug}/"), ("en-IN", f"{site}/en/blog/{slug}/"),
             ("x-default", f"{site}/blog/{slug}/")]
 
 def hi_blog_index_page(shop):
-    site = shop["siteUrl"].rstrip("/"); up = "../../"
+    site = shop["siteUrl"].rstrip("/"); up = "../"
     cards = "".join(
-        f'<div class="box"><h2 style="margin-top:4px"><a href="{up}hi/blog/{slug}/">{e(h["title"])}</a></h2>'
-        f'<p>{e(h["desc"])}</p><p><a href="{up}hi/blog/{slug}/">पढ़ें</a></p></div>'
+        f'<div class="box"><h2 style="margin-top:4px"><a href="{up}blog/{slug}/">{e(h["title"])}</a></h2>'
+        f'<p>{e(h["desc"])}</p><p><a href="{up}blog/{slug}/">पढ़ें</a></p></div>'
         for slug, h in BLOG_POSTS_HI.items())
     body = f"""
-<nav class="crumbs"><a href="{up}">होम</a> › हिंदी ब्लॉग और गाइड</nav>
-<h1>हिंदी ब्लॉग और गाइड <small>मसाला गाइड और रेसिपी</small></h1>
-<p class="lead">शुद्ध हल्दी और मिर्ची कैसे पहचानें, मसाले सही तरीके से कैसे रखें और उनसे स्वादिष्ट खाना कैसे बनाएं — {e(shop['name'])}, बड़नगर, मध्य प्रदेश की व्यावहारिक गाइड और रेसिपी। <a href="{up}blog/">English version</a></p>
+<nav class="crumbs"><a href="{up}">होम</a> › ब्लॉग और गाइड</nav>
+<h1>ब्लॉग और गाइड <small>मसाला गाइड और रेसिपी</small></h1>
+<p class="lead">शुद्ध हल्दी और मिर्ची कैसे पहचानें, मसाले सही तरीके से कैसे रखें और उनसे स्वादिष्ट खाना कैसे बनाएं — {e(shop['name'])}, बड़नगर, मध्य प्रदेश की व्यावहारिक गाइड और रेसिपी। <a href="{up}en/blog/">English version</a></p>
 {cards}
 """
     ld = [{"@context": "https://schema.org", "@type": "Blog", "name": f"{shop['name']} हिंदी ब्लॉग",
-           "url": site + "/hi/blog/", "inLanguage": "hi-IN", "publisher": {"@id": site + "/#business"},
-           "blogPost": [{"@type": "BlogPosting", "headline": h["title"], "url": f"{site}/hi/blog/{slug}/",
+           "url": site + "/blog/", "inLanguage": "hi-IN", "publisher": {"@id": site + "/#business"},
+           "blogPost": [{"@type": "BlogPosting", "headline": h["title"], "url": f"{site}/blog/{slug}/",
                          "datePublished": "2026-12-20"} for slug, h in BLOG_POSTS_HI.items()]},
-          crumbs_ld([("होम", "/"), ("हिंदी ब्लॉग", "/hi/blog/")], site), org_ld(shop)]
-    return page(2, f"हिंदी ब्लॉग: शुद्ध मसाला गाइड और रेसिपी | {shop['name']}",
+          crumbs_ld([("होम", "/"), ("ब्लॉग और गाइड", "/blog/")], site), org_ld(shop)]
+    return page(1, f"ब्लॉग और गाइड: शुद्ध मसाला गाइड और रेसिपी | {shop['name']}",
                 "शुद्ध हल्दी और लाल मिर्ची पहचानने की गाइड, मसाले 12 महीने ताज़ा रखने के तरीके, हल्दी दूध और दाल तड़का रेसिपी — BNG Foods, बड़नगर।",
-                site + "/hi/blog/", body, ld, shop, og_image=og_for("blog", site),
+                site + "/blog/", body, ld, shop, og_image=og_for("blog", site),
                 og_alt=f"{shop['name']} हिंदी ब्लॉग", lang="hi",
-                alternates=[("en-IN", site + "/blog/"), ("hi-IN", site + "/hi/blog/"), ("x-default", site + "/blog/")])
+                alternates=[("hi-IN", site + "/blog/"), ("en-IN", site + "/en/blog/"), ("x-default", site + "/blog/")])
 
 def hi_blog_post_page(slug, post, shop, products):
     h = BLOG_POSTS_HI[slug]
-    site = shop["siteUrl"].rstrip("/"); up = "../../../"
-    url = f"{site}/hi/blog/{slug}/"
+    site = shop["siteUrl"].rstrip("/"); up = "../../"
+    url = f"{site}/blog/{slug}/"
     secs = ""
     for head, paras, bullets in h["sections"]:
         secs += f"<h2>{e(head)}</h2>" + "".join(f"<p>{e(t)}</p>" for t in paras)
@@ -787,11 +785,11 @@ def hi_blog_post_page(slug, post, shop, products):
                     f'<p>पैक: {e(", ".join(pk[0] for pk in rel["packs"]))}। बिना रंग, बिना प्रिज़र्वेटिव, 12 महीने शेल्फ लाइफ।</p>'
                     f'<div class="acts"><a class="btn btn-red" href="{up}products/{rel["slug"]}/">{e(rel["name"])} देखें</a>'
                     f'<a class="btn btn-wa" href="{e(wa_link(shop, "Namaste " + shop["name"] + ", I want to order " + rel["name"] + "."))}">WhatsApp पर ऑर्डर करें</a></div></div>')
-    others = "".join(f'<li><a href="{up}hi/blog/{s}/">{e(x["title"])}</a></li>' for s, x in BLOG_POSTS_HI.items() if s != slug)
+    others = "".join(f'<li><a href="{up}blog/{s}/">{e(x["title"])}</a></li>' for s, x in BLOG_POSTS_HI.items() if s != slug)
     body = f"""
-<nav class="crumbs"><a href="{up}">होम</a> › <a href="{up}hi/blog/">हिंदी ब्लॉग</a> › {e(h['title'])}</nav>
+<nav class="crumbs"><a href="{up}">होम</a> › <a href="{up}blog/">ब्लॉग और गाइड</a> › {e(h['title'])}</nav>
 <h1>{e(h['title'])}</h1>
-<p class="lead">{e(h['intro'])} <a href="{up}blog/{slug}/">English version</a></p>
+<p class="lead">{e(h['intro'])} <a href="{up}en/blog/{slug}/">English version</a></p>
 {secs}
 {rel_html}
 <h2>अक्सर पूछे जाने वाले सवाल</h2>
@@ -806,9 +804,9 @@ def hi_blog_post_page(slug, post, shop, products):
            "image": site + "/images/og-image.jpg"},
           {"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in h["faqs"]]},
-          crumbs_ld([("होम", "/"), ("हिंदी ब्लॉग", "/hi/blog/"), (h["title"], f"/hi/blog/{slug}/")], site),
+          crumbs_ld([("होम", "/"), ("ब्लॉग और गाइड", "/blog/"), (h["title"], f"/blog/{slug}/")], site),
           org_ld(shop)]
-    return page(3, fit_title(f"{h['title']} | {shop['name']}", h["title"]), clip(h["desc"]), url, body, ld, shop,
+    return page(2, fit_title(f"{h['title']} | {shop['name']}", h["title"]), clip(h["desc"]), url, body, ld, shop,
                 og_image=og_for("blog-" + slug, site), og_alt=h["title"], lang="hi",
                 alternates=blog_alternates(site, slug))
 
@@ -849,17 +847,27 @@ def main():
     for p in products:
         write(f"products/{p['slug']}/index.html", product_page(p, shop, by_cat))
     write("bulk-spices/index.html", bulk_page(products, shop))
-    write("blog/index.html", blog_index_page(shop))
+    # Hindi is the default blog language at /blog/; English lives at /en/blog/
+    write("blog/index.html", hi_blog_index_page(shop))
     for post in BLOG_POSTS:
-        write(f"blog/{post['slug']}/index.html", blog_post_page(post, shop, products))
-    write("hi/blog/index.html", hi_blog_index_page(shop))
+        write(f"blog/{post['slug']}/index.html", hi_blog_post_page(post['slug'], post, shop, products))
+    write("en/blog/index.html", blog_index_page(shop))
     for post in BLOG_POSTS:
-        write(f"hi/blog/{post['slug']}/index.html", hi_blog_post_page(post['slug'], post, shop, products))
+        write(f"en/blog/{post['slug']}/index.html", blog_post_page(post, shop, products))
+    def redirect_stub(target):
+        return ('<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8">'
+                f'<title>ब्लॉग और गाइड | {e(shop["name"])}</title>'
+                f'<link rel="canonical" href="{site}{target}">'
+                f'<meta http-equiv="refresh" content="0; url={target}"></head>'
+                f'<body><p><a href="{target}">ब्लॉग और गाइड</a></p></body></html>')
+    write("hi/blog/index.html", redirect_stub("/blog/"))
+    for post in BLOG_POSTS:
+        write(f"hi/blog/{post['slug']}/index.html", redirect_stub(f"/blog/{post['slug']}/"))
 
     def lm(u):
         rel = (u.strip("/") + "/index.html") if u != "/" else None
         return state.get(rel, {}).get("lastmod", TODAY) if rel else TODAY
-    urls = [("/", "1.0"), ("/products/", "0.8"), ("/bulk-spices/", "0.9")] + [(f"/products/{slug(c)}/", "0.8") for c in cats] + [(f"/products/{p['slug']}/", "0.7") for p in products] + [("/blog/", "0.7")] + [(f"/blog/{post['slug']}/", "0.6") for post in BLOG_POSTS] + [("/hi/blog/", "0.7")] + [(f"/hi/blog/{post['slug']}/", "0.6") for post in BLOG_POSTS] + [("/brochure/", "0.6")]
+    urls = [("/", "1.0"), ("/products/", "0.8"), ("/bulk-spices/", "0.9")] + [(f"/products/{slug(c)}/", "0.8") for c in cats] + [(f"/products/{p['slug']}/", "0.7") for p in products] + [("/blog/", "0.7")] + [(f"/blog/{post['slug']}/", "0.6") for post in BLOG_POSTS] + [("/en/blog/", "0.6")] + [(f"/en/blog/{post['slug']}/", "0.5") for post in BLOG_POSTS] + [("/brochure/", "0.6")]
     home_lm = max([v["lastmod"] for v in state.values()] + ["2000-01-01"])
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{site}{u}</loc><lastmod>{home_lm if u in ('/', '/brochure/') else lm(u)}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n")
@@ -887,9 +895,9 @@ def main():
         L.append(f"## {c}")
         L += [f"- [{p['name']}" + (f" ({p['hindi']})" if p.get("hindi") else "") + f"]({site}/products/{p['slug']}/)" + (f": {p['desc']}" if p.get("desc") else "") for p in items]
         L.append("")
-    L += ["## Guides and recipes"] + [f"- [{post['title']}]({site}/blog/{post['slug']}/): {post['desc']}" for post in BLOG_POSTS] + [""]
-    L += ["## Hindi guides (हिंदी गाइड)"] + [f"- [{h['title']}]({site}/hi/blog/{slug}/): {h['desc']}" for slug, h in BLOG_POSTS_HI.items()] + [""]
-    L += ["## Pages", f"- [Blog and guides]({site}/blog/)", f"- [Hindi blog]({site}/hi/blog/)", f"- [Home and online order]({site}/)", f"- [All products with prices]({site}/products/)", f"- [Bulk spices and masala supply]({site}/bulk-spices/)",
+    L += ["## Guides and recipes (Hindi, default)"] + [f"- [{h['title']}]({site}/blog/{slug}/): {h['desc']}" for slug, h in BLOG_POSTS_HI.items()] + [""]
+    L += ["## English guides"] + [f"- [{post['title']}]({site}/en/blog/{post['slug']}/): {post['desc']}" for post in BLOG_POSTS] + [""]
+    L += ["## Pages", f"- [Blog and guides (Hindi)]({site}/blog/)", f"- [English blog]({site}/en/blog/)", f"- [Home and online order]({site}/)", f"- [All products with prices]({site}/products/)", f"- [Bulk spices and masala supply]({site}/bulk-spices/)",
           f"- [About]({site}/#about)", f"- [Licences and certificates]({site}/#certificates)", f"- [Contact]({site}/#contact)", ""]
     write("llms.txt", "\n".join(L))
 
