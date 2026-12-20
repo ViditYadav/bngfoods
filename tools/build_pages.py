@@ -327,11 +327,11 @@ PRODUCT_EXTRA = {
   "uses": ["Daily cooking: dal, sabzi, curry, khichdi and rice", "Haldi doodh (turmeric milk) and home remedies", "Pickles, snacks and namkeen manufacturing", "Hotels, caterers and food businesses buying in bulk"],
   "storage": "Store in a cool, dry place away from direct sunlight. Keep the pack sealed or transfer to an airtight container to protect colour and aroma from moisture."},
  "red-chilli-powder": {
-  "about": "BNG Foods Red Chilli Powder (lal mirchi powder) is ground from selected dried red chillies for bright natural colour with balanced heat. It is cleaned, ground and packed in our own unit at Badnagar, Madhya Pradesh, with no added colour.",
+  "about": "BNG Foods Red Chilli Powder (lal mirchi powder) is ground from selected dried red chillies for bright natural colour with hot, full heat. It is cleaned, ground and packed in our own unit at Badnagar, Madhya Pradesh, with no added colour.",
   "uses": ["Curries, sabzi, dal and gravies for colour and heat", "Chaat, snacks, namkeen and street-food preparations", "Pickles and marinades", "Hotels, caterers and bulk food manufacturing"],
   "storage": "Store in a cool, dry place away from direct sunlight and moisture. Keep sealed in an airtight container to retain colour and pungency."},
  "maharaj-ji-special-red-chilli-powder": {
-  "about": "Maharaj Ji Special Red Chilli Powder is our special-grade lal mirchi powder, Patna quality, made for buyers who want richer colour and a fuller chilli flavour. It is ground and packed in our own unit at Badnagar, Madhya Pradesh, with no added colour.",
+  "about": "Maharaj Ji Special Red Chilli Powder is our special-grade lal mirchi powder, Patna quality, made for buyers who want richer colour, hot heat and a fuller chilli flavour. It is ground and packed in our own unit at Badnagar, Madhya Pradesh, with no added colour.",
   "uses": ["Premium curries and gravies where colour matters", "Hotels, dhabas and caterers", "Namkeen, snacks and pickle manufacturing", "Bulk buyers who need a special-grade chilli powder"],
   "storage": "Store in a cool, dry place away from direct sunlight and moisture. Keep sealed in an airtight container to retain colour and pungency."},
  "coriander-powder": {
@@ -371,6 +371,8 @@ def product_detail(p, shop):
              ("Best value", per_kg),
              ("Manufacturer", f"{shop['name']}, {town}, {district} district, Madhya Pradesh"),
              ("Quality", "No added colour, no preservatives, 100% vegetarian"),
+             ("Heat level", "Hot" if "chilli" in p["slug"] or "mirch" in (p.get("hindi") or "") else ""),
+             ("Shelf life", "12 months"),
              ("Licence", shop.get("_lic_short", "")),
              ("Bulk supply", "5 kg, 10 kg, 30 kg and 50 kg packing for shops, wholesalers, hotels and caterers"),
              ("Delivery", "All over India; order on the website, WhatsApp or phone")]
@@ -384,7 +386,7 @@ def product_detail(p, shop):
       (f"Is {n} available in bulk?", f"Yes. {shop['name']} supplies {n} in bulk packing of 5 kg, 10 kg, 30 kg and 50 kg for shops, wholesalers, hotels, caterers and food businesses, with a proper GST invoice. Free samples are available on request — send your requirement on WhatsApp or call {phone}."),
       (f"Does {n} have added colour or preservatives?", f"No. {shop['name']} {n} has no added colour and no preservatives, and it is 100% vegetarian. It is cleaned, ground and packed in our own unit."),
       (f"Where is {n} manufactured?", f"{n} is manufactured and packed by {shop['name']} at {town}, {district} district, Madhya Pradesh, India. {shop.get('_lic_short','')}"),
-      (f"How should I store {n}?", storage),
+      (f"How should I store {n}?", storage + f" Shelf life is 12 months from packing when stored as directed."),
       (f"How can I order {n}?", f"Add packs to the cart on bngfoods.in and place the order — it is sent to {shop['name']} on WhatsApp and the team calls to confirm delivery and payment. You can also order directly on WhatsApp or by calling {phone}. Payment by UPI, cash on delivery or IMPS/RTGS. Delivery is available all over India."),
       (f"Do you offer private label packing for {n}?", f"Yes. {shop['name']} can pack {n} in your brand and pack size. Contact us on WhatsApp or call {phone} with your requirement."),
     ]
