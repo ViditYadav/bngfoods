@@ -1,74 +1,98 @@
 {
  "blog/dhaba-style-dal-tadka-recipe/index.html": {
-  "hash": "9a5f9eb460c3dcf77b17df2985a674c89f2b0df1",
+  "hash": "a31b97918eada2db189a8dc2e03998d4e6f30c6c",
   "lastmod": "2026-12-20"
  },
  "blog/haldi-doodh-turmeric-milk-recipe/index.html": {
-  "hash": "2e507e0d1d8d732960ec574b7645a4682e746f35",
+  "hash": "a74746b4d36c63c368155ba1963807ec02053976",
   "lastmod": "2026-12-20"
  },
  "blog/how-to-check-pure-haldi-powder-at-home/index.html": {
-  "hash": "56fb490f66b6f8f616fda461a85e79ed3b19e6ad",
+  "hash": "82c3f8af843cda427a181e4745004c0e74a1b0fa",
   "lastmod": "2026-12-20"
  },
  "blog/how-to-check-pure-lal-mirchi-powder/index.html": {
-  "hash": "a59a0818f7f88652f012ab0d01bc6ccc22693d91",
+  "hash": "5389e0281d1ed70e835b3797e61c3a8e6b8d4d64",
   "lastmod": "2026-12-20"
  },
  "blog/how-to-store-spices-to-keep-fresh/index.html": {
-  "hash": "99f1f79ff5a84541a191cc8e96915916d1e3cae7",
+  "hash": "3103b9a9e395106b6f06023045968af11da24146",
   "lastmod": "2026-12-20"
  },
  "blog/index.html": {
-  "hash": "fac510ae976d5d72965dcf7ae19075ae2eca4969",
+  "hash": "3499a1d530e91f2ae71a278b5bb293f83b759eb4",
   "lastmod": "2026-12-20"
  },
  "bulk-spices/index.html": {
-  "hash": "124dbbf366a42b90b5cd6b642cdb6c99f67228b7",
+  "hash": "978c57c8288b7fc5638202b9964d9be9340d6609",
+  "lastmod": "2026-12-20"
+ },
+ "hi/blog/dhaba-style-dal-tadka-recipe/index.html": {
+  "hash": "9a6d47d4d938d4fa6267ad46338373e8738c5e92",
+  "lastmod": "2026-12-20"
+ },
+ "hi/blog/haldi-doodh-turmeric-milk-recipe/index.html": {
+  "hash": "1e263c1a4905d9a1b99110f6fee1376d6d620df5",
+  "lastmod": "2026-12-20"
+ },
+ "hi/blog/how-to-check-pure-haldi-powder-at-home/index.html": {
+  "hash": "fda84d2aa945c2447f590a92d160547442d227f8",
+  "lastmod": "2026-12-20"
+ },
+ "hi/blog/how-to-check-pure-lal-mirchi-powder/index.html": {
+  "hash": "6d2f494b47f5c3d8c158f6591a46147f2faa6da3",
+  "lastmod": "2026-12-20"
+ },
+ "hi/blog/how-to-store-spices-to-keep-fresh/index.html": {
+  "hash": "655a09727c0de3af30070f7c267507c8f4331491",
+  "lastmod": "2026-12-20"
+ },
+ "hi/blog/index.html": {
+  "hash": "16784b832879125c33d8310d1980a584d7d6e7a8",
   "lastmod": "2026-12-20"
  },
  "llms.txt": {
-  "hash": "2101aa74b1d076703344712b89e292ceb85c9c7e",
+  "hash": "68220392cae8f2562f029c12158000ce717574bc",
   "lastmod": "2026-12-20"
  },
  "products/coriander-powder/index.html": {
-  "hash": "da989cee915ad0546fd1f6ec6b5cfbd770518bc3",
+  "hash": "e72b1d6b0b5be1032aa1118ffb17872557363deb",
   "lastmod": "2026-12-20"
  },
  "products/coriander-seeds/index.html": {
-  "hash": "422b10a4aa9625a120dd08ec45e75fe02fdf4260",
+  "hash": "387a642c1a80c47ab3aa7d11da4512e5224f289d",
   "lastmod": "2026-12-20"
  },
  "products/index.html": {
-  "hash": "977039ca1382dd4e0dac6d6b1fa8618f91d719f5",
+  "hash": "75037dad326dfd352e9b840e36633f0de9e7b872",
   "lastmod": "2026-12-20"
  },
  "products/maharaj-ji-special-red-chilli-powder/index.html": {
-  "hash": "ee128e1bc6b9a70519da3fb83369a7a6e265d8f0",
+  "hash": "9917bad7a595dd981665baaa1f6160d7b4ebe156",
   "lastmod": "2026-12-20"
  },
  "products/red-chilli-powder/index.html": {
-  "hash": "c80249a9038c5e13580c5ebd38229a5e68186765",
+  "hash": "8ca825c0ef0cbfb6d7fe5218594aa826757cceee",
   "lastmod": "2026-12-20"
  },
  "products/spice-powders/index.html": {
-  "hash": "176f511200c8d5e68e92c64e6ba498d071771080",
+  "hash": "ce2fd606cb9914b02373cfc32f894ff86c803457",
   "lastmod": "2026-12-20"
  },
  "products/turmeric-powder/index.html": {
-  "hash": "2c63744508032eee41af43b35b98aad80f578fd4",
+  "hash": "db6481cf518ff69cb78e37a4353561e6b3c80670",
   "lastmod": "2026-12-20"
  },
  "products/whole-red-chilli/index.html": {
-  "hash": "fd6a9abce9eca5869a1d3684ae5a56640dc88133",
+  "hash": "b0bc4044dff01a8dcf9beaca004743147acf96ed",
   "lastmod": "2026-12-20"
  },
  "products/whole-spices/index.html": {
-  "hash": "ec47776a0ea8b76878a708f8bc0d8f7106656b21",
+  "hash": "c73ddc64c4bbc23cdb9cfc713d18c47b3e45fec1",
   "lastmod": "2026-12-20"
  },
  "products/whole-turmeric/index.html": {
-  "hash": "20ef1e826fb4643dbcb1b74dcb5b822724100af8",
+  "hash": "91917e299efe0002ff0ff374feebb9e4567a1a7a",
   "lastmod": "2026-12-20"
  },
  "robots.txt": {
@@ -76,7 +100,7 @@
   "lastmod": "2026-12-19"
  },
  "sitemap.xml": {
-  "hash": "ef7adf259dcc25ff9babea69fc205aa0f2034419",
+  "hash": "ab77af7f7f622406bed95c142601260c2a16f70c",
   "lastmod": "2026-12-20"
  }
 }
