@@ -24,23 +24,23 @@
 - [Coriander Seeds (साबुत धनिया)](https://bngfoods.in/products/coriander-seeds/): Whole coriander seeds, machine-cleaned.
 - [Whole Turmeric (साबुत हल्दी)](https://bngfoods.in/products/whole-turmeric/): Dried turmeric fingers, cleaned and sorted.
 
-## Guides and recipes
-- [How to Check Pure Haldi Powder at Home](https://bngfoods.in/blog/how-to-check-pure-haldi-powder-at-home/): Simple home tests to check if haldi (turmeric) powder is pure or mixed with colour, starch or chalk — water test, acid test, smell and colour checks, explained by BNG Foods, Badnagar.
-- [How to Check Pure Lal Mirchi Powder (and Spot Added Colour)](https://bngfoods.in/blog/how-to-check-pure-lal-mirchi-powder/): Home tests for pure lal mirchi (red chilli) powder: water test for brick powder and added colour, rub test, smell and heat checks — by BNG Foods, Badnagar, Madhya Pradesh.
-- [Haldi Doodh Recipe: Traditional Turmeric Milk](https://bngfoods.in/blog/haldi-doodh-turmeric-milk-recipe/): Easy haldi doodh (turmeric milk) recipe with pure haldi powder, black pepper and ginger — ingredients, method and tips from BNG Foods, Badnagar.
-- [Dhaba-Style Dal Tadka Recipe with Sabut Lal Mirch](https://bngfoods.in/blog/dhaba-style-dal-tadka-recipe/): Dhaba-style dal tadka recipe using whole red chilli, haldi and dhaniya powder — ingredients and step-by-step method from BNG Foods, Badnagar.
-- [How to Store Spices So They Stay Fresh for 12 Months](https://bngfoods.in/blog/how-to-store-spices-to-keep-fresh/): How to store haldi, mirchi and dhaniya powder and whole spices to protect colour, aroma and heat for their full 12-month shelf life — tips from BNG Foods, Badnagar.
+## Guides and recipes (Hindi, default)
+- [शुद्ध हल्दी पाउडर कैसे पहचानें — घर पर आसान टेस्ट](https://bngfoods.in/blog/how-to-check-pure-haldi-powder-at-home/): घर पर शुद्ध हल्दी पाउडर पहचानने के आसान टेस्ट — पानी टेस्ट, रंग और खुशबू की जांच। BNG Foods, बड़नगर (मध्य प्रदेश) द्वारा जानकारी।
+- [शुद्ध लाल मिर्ची पाउडर कैसे पहचानें — रंग और मिलावट की जांच](https://bngfoods.in/blog/how-to-check-pure-lal-mirchi-powder/): शुद्ध लाल मिर्ची पाउडर पहचानने के घरेलू टेस्ट — पानी टेस्ट से ईंट पाउडर और कृत्रिम रंग पकड़ें, रगड़ टेस्ट, खुशबू और तीखापन जांच। BNG Foods, बड़नगर।
+- [हल्दी दूध रेसिपी — पारंपरिक हल्दी वाला दूध](https://bngfoods.in/blog/haldi-doodh-turmeric-milk-recipe/): शुद्ध हल्दी पाउडर, काली मिर्च और अदरक से आसान हल्दी दूध रेसिपी — सामग्री, विधि और टिप्स, BNG Foods बड़नगर द्वारा।
+- [ढाबा स्टाइल दाल तड़का रेसिपी — साबुत लाल मिर्च के साथ](https://bngfoods.in/blog/dhaba-style-dal-tadka-recipe/): साबुत लाल मिर्च, हल्दी और धनिया पाउडर से ढाबा स्टाइल दाल तड़का रेसिपी — सामग्री और आसान विधि, BNG Foods बड़नगर द्वारा।
+- [मसाले 12 महीने ताज़ा कैसे रखें — सही भंडारण के तरीके](https://bngfoods.in/blog/how-to-store-spices-to-keep-fresh/): हल्दी, मिर्ची, धनिया पाउडर और साबुत मसाले सही तरीके से रखें ताकि रंग, खुशबू और तीखापन 12 महीने की शेल्फ लाइफ तक बना रहे — BNG Foods बड़नगर के टिप्स।
 
-## Hindi guides (हिंदी गाइड)
-- [शुद्ध हल्दी पाउडर कैसे पहचानें — घर पर आसान टेस्ट](https://bngfoods.in/hi/blog/how-to-check-pure-haldi-powder-at-home/): घर पर शुद्ध हल्दी पाउडर पहचानने के आसान टेस्ट — पानी टेस्ट, नींबू टेस्ट, रंग और खुशबू की जांच। BNG Foods, बड़नगर (मध्य प्रदेश) द्वारा जानकारी।
-- [शुद्ध लाल मिर्ची पाउडर कैसे पहचानें — रंग और मिलावट की जांच](https://bngfoods.in/hi/blog/how-to-check-pure-lal-mirchi-powder/): शुद्ध लाल मिर्ची पाउडर पहचानने के घरेलू टेस्ट — पानी टेस्ट से ईंट पाउडर और कृत्रिम रंग पकड़ें, रगड़ टेस्ट, खुशबू और तीखापन जांच। BNG Foods, बड़नगर।
-- [हल्दी दूध रेसिपी — पारंपरिक हल्दी वाला दूध](https://bngfoods.in/hi/blog/haldi-doodh-turmeric-milk-recipe/): शुद्ध हल्दी पाउडर, काली मिर्च और अदरक से आसान हल्दी दूध रेसिपी — सामग्री, विधि और टिप्स, BNG Foods बड़नगर द्वारा।
-- [ढाबा स्टाइल दाल तड़का रेसिपी — साबुत लाल मिर्च के साथ](https://bngfoods.in/hi/blog/dhaba-style-dal-tadka-recipe/): साबुत लाल मिर्च, हल्दी और धनिया पाउडर से ढाबा स्टाइल दाल तड़का रेसिपी — सामग्री और आसान विधि, BNG Foods बड़नगर द्वारा।
-- [मसाले 12 महीने ताज़ा कैसे रखें — सही भंडारण के तरीके](https://bngfoods.in/hi/blog/how-to-store-spices-to-keep-fresh/): हल्दी, मिर्ची, धनिया पाउडर और साबुत मसाले सही तरीके से रखें ताकि रंग, खुशबू और तीखापन 12 महीने की शेल्फ लाइफ तक बना रहे — BNG Foods बड़नगर के टिप्स।
+## English guides
+- [How to Check Pure Haldi Powder at Home](https://bngfoods.in/en/blog/how-to-check-pure-haldi-powder-at-home/): Simple home tests to check if haldi (turmeric) powder is pure or mixed with colour, starch or chalk — water test, smell and colour checks, explained by BNG Foods, Badnagar.
+- [How to Check Pure Lal Mirchi Powder (and Spot Added Colour)](https://bngfoods.in/en/blog/how-to-check-pure-lal-mirchi-powder/): Home tests for pure lal mirchi (red chilli) powder: water test for brick powder and added colour, rub test, smell and heat checks — by BNG Foods, Badnagar, Madhya Pradesh.
+- [Haldi Doodh Recipe: Traditional Turmeric Milk](https://bngfoods.in/en/blog/haldi-doodh-turmeric-milk-recipe/): Easy haldi doodh (turmeric milk) recipe with pure haldi powder, black pepper and ginger — ingredients, method and tips from BNG Foods, Badnagar.
+- [Dhaba-Style Dal Tadka Recipe with Sabut Lal Mirch](https://bngfoods.in/en/blog/dhaba-style-dal-tadka-recipe/): Dhaba-style dal tadka recipe using whole red chilli, haldi and dhaniya powder — ingredients and step-by-step method from BNG Foods, Badnagar.
+- [How to Store Spices So They Stay Fresh for 12 Months](https://bngfoods.in/en/blog/how-to-store-spices-to-keep-fresh/): How to store haldi, mirchi and dhaniya powder and whole spices to protect colour, aroma and heat for their full 12-month shelf life — tips from BNG Foods, Badnagar.
 
 ## Pages
-- [Blog and guides](https://bngfoods.in/blog/)
-- [Hindi blog](https://bngfoods.in/hi/blog/)
+- [Blog and guides (Hindi)](https://bngfoods.in/blog/)
+- [English blog](https://bngfoods.in/en/blog/)
 - [Home and online order](https://bngfoods.in/)
 - [All products with prices](https://bngfoods.in/products/)
 - [Bulk spices and masala supply](https://bngfoods.in/bulk-spices/)
