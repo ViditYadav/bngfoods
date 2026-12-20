@@ -867,7 +867,7 @@ function applyShop(){
   $$(".js-email").forEach(el => el.textContent = SHOP.email || "");
   $$(".js-tel").forEach(el => el.href = telHref());
   $$(".js-mail").forEach(el => { el.href = "mailto:" + (SHOP.email || ""); el.hidden = !SHOP.email; });
-  $$(".js-wa").forEach(el => el.href = wa(`Namaste ${SHOP.name || "BNG Foods"}, I have a question about your products.`));
+  $$(".js-wa").forEach(el => el.href = wa("नमस्ते BNG Foods 🙏 आपके शुद्ध मसालों के बारे में जानना है, कृपया जानकारी भेजिए।"));
   $$(".js-bulkwa").forEach(el => el.href = wa(`Hello ${SHOP.name || "BNG Foods"}, I want a bulk price.\nProducts & quantity: \nCity / Pincode: `));
   $$(".js-cat").forEach(el => el.href = imgPathOrLink(SHOP.catalogue) || "brochure/");
   $("#jobAny").href = wa(`Hello ${SHOP.name}, I want to apply for a job.\nName: \nJob: \nExperience: \nCity: `);
