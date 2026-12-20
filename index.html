@@ -917,7 +917,7 @@ function showHero(i){
 }
 /* Slides keep changing on phones too: a tap no longer pauses them (phones fire a "mouse enter" on tap but never "leave"),
    and phones with "remove animations" / battery saver still get the slides, just switched without the fade. */
-function startHero(){ clearInterval(heroTimer); if(HERO.length < 2) return; heroTimer = setInterval(() => { if(!heroPaused && !document.hidden) showHero(heroI + 1); }, reduceMotion() ? 6000 : 4500); }
+function startHero(){ clearInterval(heroTimer); if(HERO.length < 2) return; heroTimer = setInterval(() => { if(!heroPaused && !document.hidden) showHero(heroI + 1); }, reduceMotion() ? 3000 : 2000); }
 $("#hero").addEventListener("pointerenter", e => { if(e.pointerType === "mouse") heroPaused = true; });
 $("#hero").addEventListener("pointerleave", e => { if(e.pointerType === "mouse") heroPaused = false; });
 let swX = null, swY = 0;
