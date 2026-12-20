@@ -230,3 +230,11 @@ New in the Google Sheet (all optional):
 - **Settings → Catalogue Link**: where every "Download Catalogue" button goes (`brochure/`, a PDF file name in `images`, or any https:// link).
 - **Products → Show in Header (Yes/No)** and **Header Photo**: leave empty to keep the 4 standard header slides (set in `store.json` → `heroSlides`).
 - **WhatsApp Number**: type the 10-digit number; the website adds +91 itself.
+
+## Link-preview pictures (WhatsApp / Facebook / Instagram / X)
+
+Each product page shows a wide 1200 × 630 picture when its link is shared. These are in `images/og/`, named after the page link,
+e.g. `images/og/turmeric-powder.jpg` for `bngfoods.in/products/turmeric-powder/`.
+For a **new product**, add a 1200 × 630 JPG with the same name as its page (e.g. `images/og/garam-masala.jpg`).
+Until you do, its link shows the main banner (`images/og-image.jpg`), which still looks fine.
+After changing a picture, paste the link into the Facebook Sharing Debugger and click "Scrape Again" to refresh old previews.

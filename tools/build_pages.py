@@ -122,6 +122,42 @@ def load():
     products = [p for p in products if p["packs"]]
     return store, shop, products, source
 
+def img_size(rel):
+    """Width and height of a local JPEG / PNG / WebP image (no extra libraries). None if unknown."""
+    import struct
+    try:
+        with open(os.path.join(ROOT, rel), "rb") as fh: d = fh.read(65536)
+    except OSError: return None
+    try:
+        if d[:8] == b"\x89PNG\r\n\x1a\n": return struct.unpack(">II", d[16:24])
+        if d[:4] == b"RIFF" and d[8:12] == b"WEBP":
+            c = d[12:16]
+            if c == b"VP8 ": w, hh = struct.unpack("<HH", d[26:30]); return (w & 0x3FFF, hh & 0x3FFF)
+            if c == b"VP8L": b = int.from_bytes(d[21:25], "little"); return ((b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1)
+            if c == b"VP8X": return (int.from_bytes(d[24:27], "little") + 1, int.from_bytes(d[27:30], "little") + 1)
+        if d[:2] == b"\xff\xd8":
+            i = 2
+            while i < len(d) - 9:
+                if d[i] != 0xFF: i += 1; continue
+                m = d[i + 1]
+                if m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                    hh, w = struct.unpack(">HH", d[i + 5:i + 9]); return (w, hh)
+                i += 2 + struct.unpack(">H", d[i + 2:i + 4])[0]
+    except Exception: pass
+    return None
+
+def wh(rel):
+    s = img_size(rel) if rel and not rel.startswith("http") else None
+    return f' width="{s[0]}" height="{s[1]}"' if s else ""
+
+def og_for(slug_, site):
+    """Wide 1200x630 preview picture for WhatsApp / Facebook / X: images/og/<page>.jpg if it exists, else the main banner."""
+    rel = f"images/og/{slug_}.jpg"
+    return (site + "/" + rel) if os.path.exists(os.path.join(ROOT, rel)) else (site + "/images/og-image.jpg")
+
+def social(shop):
+    return [(k, l, shop[k]) for k, l in (("instagram", "Instagram"), ("facebook", "Facebook"), ("youtube", "YouTube")) if shop.get(k)]
+
 # ---------------------------------------------------------------- page parts
 def inr(n): return "₹" + f"{int(n):,}" if float(n).is_integer() else "₹" + f"{n:,.2f}"
 
@@ -164,7 +200,7 @@ footer{background:#4A2414;color:#e6cdb0;font-size:13.5px;padding:20px 0 26px;mar
 footer a{color:#fff}footer p{margin:6px 0}footer .links a{margin-right:14px;display:inline-block;padding:3px 0}
 """
 
-def page(depth, title, desc, canonical, body, ld, shop, og_image=None):
+def page(depth, title, desc, canonical, body, ld, shop, og_image=None, og_alt=None):
     desc = clip(desc)
     up = "../" * depth
     site = shop.get("siteUrl", "").rstrip("/")
@@ -179,9 +215,13 @@ def page(depth, title, desc, canonical, body, ld, shop, og_image=None):
 <link rel="canonical" href="{e(canonical)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{e(shop['name'])}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{e(canonical)}"><meta property="og:image" content="{e(ogi)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#4A2414">
-<link rel="icon" type="image/png" href="{up}images/favicon-48.png">
+<meta property="og:url" content="{e(canonical)}"><meta property="og:locale" content="en_IN">
+<meta property="og:image" content="{e(ogi)}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(og_alt or (shop['name'] + ' spice powders and whole spices'))}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{e(ogi)}"><meta name="twitter:image:alt" content="{e(og_alt or (shop['name'] + ' spice powders and whole spices'))}">
+<meta name="theme-color" content="#4A2414">
+<link rel="icon" type="image/png" sizes="48x48" href="{up}images/favicon-48.png"><link rel="apple-touch-icon" href="{up}images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>
@@ -211,8 +251,10 @@ def footer(depth, shop):
     return f"""<footer><div class="wrap">
   <p><b style="color:#fff">{e(shop['name'])}</b> · <span lang="hi">{e(shop.get('taglineHindi',''))}</span> · {e(shop.get('tagline',''))}</p>
   <p>{e(address_line(shop))}{(' · <a href="' + e((shop.get('address') or {}).get('mapsUrl')) + '">Get directions</a>') if (shop.get('address') or {}).get('mapsUrl') else ''}</p>
+  {'<p>' + ' · '.join(x for x in ['Open 24 hours, all 7 days' if shop.get('open247') else '', 'Delivery all over India' if shop.get('deliversAllIndia') else ''] if x) + '</p>' if shop.get('open247') or shop.get('deliversAllIndia') else ''}
   <p><a href="tel:+{e(tel)}">{e(shop.get('phoneDisplay',''))}</a> · <a href="mailto:{e(shop.get('email',''))}">{e(shop.get('email',''))}</a> · <a href="https://wa.me/{e(shop['whatsapp'])}">WhatsApp</a></p>
   <p class="links"><a href="{up}">Shop online</a><a href="{up}products/">All products</a>{links}<a href="{up}bulk-spices/">Bulk spices</a><a href="{up}#certificates">Licences</a></p>
+  {('<p class="links">Follow us: ' + ''.join(f'<a href="{e(u)}" target="_blank" rel="me noopener">{l}</a>' for _, l, u in social(shop)) + '</p>') if social(shop) else ''}
   <p style="font-size:12px;color:#b99b7a">{shop['_lic']}</p>
 </div></footer>"""
 
@@ -228,8 +270,14 @@ def org_ld(shop):
                      "addressRegion": a.get("state", ""), "postalCode": a.get("pincode", ""), "addressCountry": "IN"},
          "areaServed": shop.get("servesAreas") or "IN", "slogan": shop.get("tagline", "")}
     same = [shop[k] for k in ("instagram", "youtube", "facebook") if shop.get(k)]
-    if same: d["sameAs"] = same
+    if same: d["sameAs"] = [shop[k] for k in ("instagram", "facebook", "youtube") if shop.get(k)]
+    if shop.get("googleBusinessProfile"): d.setdefault("sameAs", []).append(shop["googleBusinessProfile"])
     if a.get("mapsUrl"): d["hasMap"] = a["mapsUrl"]
+    if a.get("lat") and a.get("lng"): d["geo"] = {"@type": "GeoCoordinates", "latitude": a["lat"], "longitude": a["lng"]}
+    if shop.get("open247"):
+        d["openingHoursSpecification"] = [{"@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]}]
+    if shop.get("deliversAllIndia") and not shop.get("servesAreas"): d["areaServed"] = {"@type": "Country", "name": "India"}
     return d
 
 def crumbs_ld(items, site):
@@ -245,7 +293,7 @@ def first_img(p):
 
 def card(p, up):
     im = first_img(p)
-    pic = f'<img src="{up}{e(im)}" alt="{e(p["name"])}" loading="lazy">' if im and not im.startswith("http") else (f'<img src="{e(im)}" alt="{e(p["name"])}" loading="lazy">' if im else f'<div class="ph" lang="hi">{e(p.get("hindi") or p["name"])}</div>')
+    pic = f'<img src="{up}{e(im)}" alt="{e(p["name"])}"{wh(im)} loading="lazy" decoding="async">' if im and not im.startswith("http") else (f'<img src="{e(im)}" alt="{e(p["name"])}" loading="lazy">' if im else f'<div class="ph" lang="hi">{e(p.get("hindi") or p["name"])}</div>')
     lo = min(pk[1] for pk in p["packs"])
     return f'<a class="card" href="{up}products/{p["slug"]}/">{pic}<b>{e(p["name"])}</b><span lang="hi">{e(p.get("hindi",""))}</span><br><span>From {inr(lo)}</span></a>'
 
@@ -285,7 +333,7 @@ def product_page(p, shop, by_cat):
     desc = f"{p.get('desc','').rstrip('.')}. Packs: {', '.join(sizes)}" + (" (bulk bags)" if bulk else "") + \
            f". Factory-direct from {shop['name']}. Order online or on WhatsApp."
     im = first_img(p)
-    pic = f'<div class="pic"><img src="{up}{e(im)}" alt="{e(p["name"])} – {e(shop["name"])}" width="340" height="340"></div>' if im else f'<div class="pic ph" lang="hi">{e(p.get("hindi") or p["name"])}</div>'
+    pic = f'<div class="pic"><img src="{up}{e(im)}" alt="{e(p["name"])} – {e(shop["name"])}"{wh(im) or ' width="340" height="340"'}></div>' if im else f'<div class="pic ph" lang="hi">{e(p.get("hindi") or p["name"])}</div>'
     rows = "".join(f"<tr><td>{e(pk[0])}</td><td class='p'>{inr(pk[1])}</td></tr>" for pk in p["packs"])
     order_text = f"Namaste {shop['name']}, I want to order {p['name']}."
     bulk_text = f"Namaste {shop['name']}, I want bulk price for {p['name']}."
@@ -320,13 +368,14 @@ def product_page(p, shop, by_cat):
            "description": p.get("desc", ""), "sku": p["slug"], "category": p["cat"], "url": url,
            "image": [site + "/" + im] if im and not im.startswith("http") else ([im] if im else [site + "/images/og-image.jpg"]),
            "brand": {"@type": "Brand", "name": shop["name"]}, "manufacturer": {"@id": site + "/#business"},
-           "offers": {"@type": "AggregateOffer", "priceCurrency": "INR", "lowPrice": min(pk[1] for pk in p["packs"]),
-                      "highPrice": max(pk[1] for pk in p["packs"]), "offerCount": len(p["packs"]),
-                      "availability": "https://schema.org/InStock", "seller": {"@id": site + "/#business"}}},
+           "offers": [{"@type": "Offer", "name": f"{p['name']} {pk[0]}", "price": pk[1], "priceCurrency": "INR",
+                       "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
+                       "url": url, "seller": {"@id": site + "/#business"}} for pk in p["packs"]]},
           crumbs_ld([("Home", "/"), ("Products", "/products/"), (p["cat"], f"/products/{slug(p['cat'])}/"), (p["name"], f"/products/{p['slug']}/")], site),
           org_ld(shop)]
     ld[0] = {k: v for k, v in ld[0].items() if v is not None}
-    return page(2, title, desc, url, body, ld, shop, og_image=(site + "/" + im) if im and not im.startswith("http") else None)
+    return page(2, title, desc, url, body, ld, shop, og_image=og_for(p["slug"], site),
+                og_alt=f"{p['name']}" + (f" ({p['hindi']})" if p.get("hindi") else "") + f" by {shop['name']}")
 
 def category_page(cat, items, shop):
     site = shop["siteUrl"].rstrip("/"); up = "../../"; cs = slug(cat)
@@ -346,7 +395,7 @@ def category_page(cat, items, shop):
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": cat, "url": url,
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{site}/products/{p['slug']}/", "name": p["name"]} for i, p in enumerate(items)]},
           crumbs_ld([("Home", "/"), ("Products", "/products/"), (cat, f"/products/{cs}/")], site), org_ld(shop)]
-    return page(2, title, desc, url, body, ld, shop)
+    return page(2, title, desc, url, body, ld, shop, og_image=og_for(cs, site), og_alt=f"{cat} by {shop['name']}")
 
 def all_products_page(by_cat, shop):
     site = shop["siteUrl"].rstrip("/"); up = "../"
@@ -407,7 +456,7 @@ def bulk_page(products, shop):
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faqs]},
           crumbs_ld([("Home", "/"), ("Bulk spices", "/bulk-spices/")], site), org_ld(shop)]
-    return page(1, title, desc, url, body, ld, shop)
+    return page(1, title, desc, url, body, ld, shop, og_image=og_for("bulk-spices", site), og_alt=f"Bulk spices from {shop['name']} in 5 to 50 kg bags")
 
 # ---------------------------------------------------------------- build
 def main():
@@ -468,6 +517,8 @@ def main():
          " is a spice powder manufacturer and bulk masala supplier in India. Spices and masalas are cleaned, ground and packed in its own unit and sold in retail packs and factory-direct bulk (5, 10, 30 and 50 kg).", "",
          "## Key facts", f"- Address: {address_line(shop)}, India", f"- Phone and WhatsApp: {tel}"]
     if shop.get("email"): L.append(f"- Email: {shop['email']}")
+    if shop.get("open247"): L.append("- Open 24 hours, all 7 days")
+    if shop.get("deliversAllIndia"): L.append("- Delivers all over India")
     if shop.get("_lic"): L.append("- Licences: " + html.unescape(shop["_lic"]))
     if shop.get("badges"): L.append("- " + ", ".join(shop["badges"]))
     L += ["- Ordering: website cart (sent on WhatsApp, confirmed by phone), WhatsApp or phone. Payment: UPI, cash on delivery, IMPS/RTGS",

@@ -6,25 +6,37 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ES2YNW5KF4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-ES2YNW5KF4");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4a0d0d">
+<meta name="theme-color" content="#4A2414">
 <title>BNG Foods – Download Brochure | उत्पाद सूची</title>
 <meta name="description" content="BNG Foods product catalogue in Hindi and English – spice powders and whole spices from Badnagar, Ujjain (MP).">
 <link rel="canonical" href="https://bngfoods.in/brochure/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="BNG Foods">
+<meta property="og:locale" content="hi_IN">
 <meta property="og:title" content="BNG Foods – उत्पाद सूची | Product Catalogue">
 <meta property="og:description" content="हमारे मसाले – खेत से चुने, साफ़ किए और धीमी पिसाई। Spice powders and whole spices from BNG Foods.">
 <meta property="og:url" content="https://bngfoods.in/brochure/">
 <meta property="og:image" content="https://bngfoods.in/images/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BNG Foods logo with turmeric, coriander, red chilli and Maharaj Ji chilli powder packs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BNG Foods – उत्पाद सूची | Product Catalogue">
+<meta name="twitter:description" content="हमारे मसाले – खेत से चुने, साफ़ किए और धीमी पिसाई। Spice powders and whole spices from BNG Foods.">
+<meta name="twitter:image" content="https://bngfoods.in/images/og-image.jpg">
+<meta name="twitter:image:alt" content="BNG Foods logo with turmeric, coriander, red chilli and Maharaj Ji chilli powder packs">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../images/favicon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Same colours as the shop page */
+  /* Same colours and fonts as the shop page */
   :root{
-    --bg:#fbf7f0; --card:#fff; --ink:#2a1a12; --muted:#6f5f4e; --line:#ece2d3;
-    --brand:#c8202a; --maroon:#7d1616; --maroon-d:#4a0d0d; --gold:#e8b32c; --gold-l:#ffd45c; --ok:#15803d;
-    --hi:"Hind", "Noto Sans Devanagari", sans-serif; --en:"Inter", system-ui, sans-serif; --disp:"Fraunces", Georgia, serif;
+    --bg:#FBF4EA; --card:#fff; --ink:#3A1C0F; --muted:#6E4A34; --line:#E2CDB0;
+    --brand:#D9822B; --maroon:#5A2E1A; --maroon-d:#4A2414; --gold:#F2B33D; --gold-l:#FFD45C; --ok:#2E7D32;
+    --hi:Mukta, "Noto Sans Devanagari", sans-serif; --en:Mukta, system-ui, sans-serif; --disp:Lora, Georgia, serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
@@ -38,7 +50,7 @@
   .bar a, .bar button{font:600 14px/1 var(--en); color:#fff; text-decoration:none; border:1px solid rgba(255,255,255,.35);
        background:transparent; border-radius:999px; padding:11px 16px; min-height:44px; display:inline-flex; align-items:center; gap:6px; cursor:pointer}
   .bar .primary{background:var(--gold); color:var(--maroon-d); border-color:var(--gold)}
-  .bar .wa{background:#1f8f4e; border-color:#1f8f4e}
+  .bar .wa{background:#2E7D32; border-color:#2E7D32}
   .bar a:hover, .bar button:hover{filter:brightness(1.08)}
   .status{text-align:center; padding:40px 16px; color:var(--muted)}
 
@@ -278,7 +290,7 @@ function coverPage(shop, cats){
       <div class="tag-hi" lang="hi">${esc(shop.taglineHindi || "")}</div>
       <div class="tag-en">${esc(shop.tagline || "")}</div>
     </div>
-    <div class="title-box"><div class="hi" lang="hi">उत्पाद सूची</div><div class="en">Product Catalogue</div>
+    <div class="title-box"><h1 style="margin:0;font:inherit"><span class="hi" lang="hi" style="display:block">उत्पाद सूची</span><span class="en" style="display:block">BNG Foods Product Catalogue</span></h1>
       <div style="font:500 13px/1.5 var(--en); margin-top:8px; opacity:.92">${catsLine}</div></div>
     ${cover ? `<div class="hero"><img src="${esc(imgPath(cover))}" alt="BNG Foods spice powders and whole spices"></div>` : ""}
     <div class="section-h"><span><span class="hi">हमारी प्रक्रिया</span>Our process</span></div>
