@@ -128,7 +128,7 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:700;line-height:1.15;margin:
 .hero .ht{font-family:Lora,Georgia,serif;font-weight:700;line-height:1.15;font-size:clamp(36px,4.6vw,58px);margin:10px 0 0;min-height:2.2em}
 .rule{width:88px;height:3px;background:var(--orange);margin-top:16px}
 .hero p.line{font-size:20px;margin:14px 0 0;max-width:40ch;min-height:3em}
-.hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.hero .acts{display:flex;flex-wrap:nowrap;gap:12px;margin-top:24px}.hero .acts .btn{white-space:nowrap}
 .hero .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .pill{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--brown);background:none;color:var(--brown);font-size:15px;font-weight:600;cursor:pointer;transition:background-color .25s}
 .pill[aria-pressed="true"],.pill[aria-selected="true"]{background:var(--brown);color:#fff}
@@ -381,6 +381,7 @@ pre.sum{white-space:pre-wrap;font:inherit;font-size:14px;background:#fff;border:
   .hero .ht{font-size:30px}
   .hero h1.tag{font-size:15px}
   .hero p.line{font-size:17px}
+  .hero .acts{gap:8px;margin-top:18px}.hero .acts .btn{flex:1 1 0;justify-content:center;padding:0 8px;font-size:13.5px;min-height:46px;text-align:center}
   .sec{padding:36px 0}
   .sec-title h2,.pagehead .h1{font-size:30px}
   .sec-title::before,.sec-title::after{width:40px}
@@ -453,7 +454,6 @@ pre.sum{white-space:pre-wrap;font:inherit;font-size:14px;background:#fff;border:
           <a class="btn btn-dark js-bulkwa" href="#" target="_blank" rel="noopener">Bulk Enquiry on WhatsApp <span aria-hidden="true">→</span></a>
           <a class="btn btn-line js-cat" href="brochure/" target="_blank" rel="noopener"><i data-ico="download"></i>Download Catalogue</a>
         </div>
-        <div class="tabs" id="heroTabs" role="tablist" aria-label="Choose a spice"></div>
       </div>
       <div class="hero-art" id="heroArt"></div>
     </div>
@@ -899,7 +899,7 @@ let heroI = 0, heroTimer = null, heroPaused = false;
 function renderHero(){
   if(!HERO.length){ $("#heroArt").innerHTML = SHOP.heroImage ? `<img src="${esc(SHOP.heroImage)}" alt="${esc(SHOP.name)} products" style="width:100%;height:100%;object-fit:contain">` : ""; $("#heroLine").textContent = SHOP.intro || ""; return; }
   $("#heroArt").innerHTML = HERO.map((s, i) => `<div class="slide" data-s="${i}"><img class="ph" src="${esc(s.photo)}" alt="${esc(s.alt)} – raw spice" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}><img class="pk" src="${esc(s.pack)}" alt="${esc(s.alt)} pack" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></div>`).join("");
-  $("#heroTabs").innerHTML = HERO.length > 1 ? HERO.map((s, i) => `<button type="button" class="pill" role="tab" data-hero="${i}"><span lang="hi">${esc(s.hindi)}</span></button>`).join("") : "";
+  $("#heroTabs") && ($("#heroTabs").innerHTML = HERO.length > 1 ? HERO.map((s, i) => `<button type="button" class="pill" role="tab" data-hero="${i}"><span lang="hi">${esc(s.hindi)}</span></button>`).join("") : "");
   showHero(0); startHero();
 }
 function showHero(i){
@@ -918,7 +918,7 @@ let swX = null, swY = 0;
 $("#heroArt").addEventListener("touchstart", e => { swX = e.touches[0].clientX; swY = e.touches[0].clientY; }, {passive: true});
 $("#heroArt").addEventListener("touchend", e => { if(swX === null || HERO.length < 2) return; const dx = e.changedTouches[0].clientX - swX, dy = e.changedTouches[0].clientY - swY; swX = null;
   if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){ showHero(heroI + (dx < 0 ? 1 : -1)); startHero(); } }, {passive: true});
-$("#heroTabs").addEventListener("click", e => { const b = e.target.closest("[data-hero]"); if(b){ showHero(+b.dataset.hero); startHero(); } });
+$("#heroTabs")?.addEventListener("click", e => { const b = e.target.closest("[data-hero]"); if(b){ showHero(+b.dataset.hero); startHero(); } });
 try{ matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", startHero); }catch{}
 
 /* ---------- products ---------- */
