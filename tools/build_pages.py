@@ -320,6 +320,89 @@ def clip(text, n=DESC_MAX):
     cut = text[:n - 1].rsplit(" ", 1)[0].rstrip(" ,;:–-")
     return cut + "…"
 
+# ---------------------------------------------------------------- product detail content (SEO/AEO)
+PRODUCT_EXTRA = {
+ "turmeric-powder": {
+  "about": "BNG Foods Turmeric Powder (haldi powder) is pure turmeric, finely ground in our own unit at Badnagar, Ujjain district, Madhya Pradesh. It gives curries, dal, sabzi and rice their natural golden colour and earthy flavour, with no added colour and no preservatives.",
+  "uses": ["Daily cooking: dal, sabzi, curry, khichdi and rice", "Haldi doodh (turmeric milk) and home remedies", "Pickles, snacks and namkeen manufacturing", "Hotels, caterers and food businesses buying in bulk"],
+  "storage": "Store in a cool, dry place away from direct sunlight. Keep the pack sealed or transfer to an airtight container to protect colour and aroma from moisture."},
+ "red-chilli-powder": {
+  "about": "BNG Foods Red Chilli Powder (lal mirchi powder) is ground from selected dried red chillies for bright natural colour with balanced heat. It is cleaned, ground and packed in our own unit at Badnagar, Madhya Pradesh, with no added colour.",
+  "uses": ["Curries, sabzi, dal and gravies for colour and heat", "Chaat, snacks, namkeen and street-food preparations", "Pickles and marinades", "Hotels, caterers and bulk food manufacturing"],
+  "storage": "Store in a cool, dry place away from direct sunlight and moisture. Keep sealed in an airtight container to retain colour and pungency."},
+ "maharaj-ji-special-red-chilli-powder": {
+  "about": "Maharaj Ji Special Red Chilli Powder is our special-grade lal mirchi powder, Patna quality, made for buyers who want richer colour and a fuller chilli flavour. It is ground and packed in our own unit at Badnagar, Madhya Pradesh, with no added colour.",
+  "uses": ["Premium curries and gravies where colour matters", "Hotels, dhabas and caterers", "Namkeen, snacks and pickle manufacturing", "Bulk buyers who need a special-grade chilli powder"],
+  "storage": "Store in a cool, dry place away from direct sunlight and moisture. Keep sealed in an airtight container to retain colour and pungency."},
+ "coriander-powder": {
+  "about": "BNG Foods Coriander Powder (dhaniya powder) is aromatic coriander seed, finely ground in our own unit at Badnagar, Madhya Pradesh. It adds a fresh, citrusy base flavour to Indian cooking, with no preservatives.",
+  "uses": ["Curries, sabzi, dal and gravy base", "Chaat masala and blended spice mixes", "Snacks, namkeen and pickle manufacturing", "Hotels, caterers and bulk food businesses"],
+  "storage": "Store in a cool, dry place away from direct sunlight. Keep sealed in an airtight container, as coriander aroma fades faster when exposed to air and moisture."},
+ "whole-red-chilli": {
+  "about": "BNG Foods Whole Red Chilli (sabut lal mirch) is sun-dried whole red chillies, cleaned and sorted before packing at Badnagar, Madhya Pradesh. Whole chillies let you control heat and colour in tadka, grinding and bulk processing.",
+  "uses": ["Tadka for dal, sabzi and curries", "Grinding fresh chilli powder and flakes", "Pickles, chutneys and marinades", "Bulk supply for hotels, caterers and spice processors"],
+  "storage": "Store in a cool, dry, well-ventilated place away from moisture and direct sunlight. Keep the bag sealed to protect colour and heat."},
+ "coriander-seeds": {
+  "about": "BNG Foods Coriander Seeds (sabut dhaniya) are whole coriander seeds, machine-cleaned and packed at Badnagar, Madhya Pradesh. Whole seeds keep their aroma longer and can be roasted and ground fresh as needed.",
+  "uses": ["Roasting and grinding fresh dhaniya powder", "Tadka, pickles and spice blends", "Namkeen and snack manufacturing", "Bulk supply for hotels, caterers and spice processors"],
+  "storage": "Store in a cool, dry place away from moisture and direct sunlight. Keep sealed; whole seeds retain aroma longer than powder when stored airtight."},
+ "whole-turmeric": {
+  "about": "BNG Foods Whole Turmeric (sabut haldi / haldi gaanth) is dried turmeric fingers, cleaned and sorted before packing at Badnagar, Madhya Pradesh. Whole turmeric is used for grinding, pickling and traditional preparations where purity matters.",
+  "uses": ["Grinding fresh haldi powder", "Pickles and traditional preparations", "Ayurvedic and home-remedy use", "Bulk supply for spice processors and food businesses"],
+  "storage": "Store in a cool, dry place away from moisture and direct sunlight. Keep the bag sealed to prevent moisture absorption."},
+}
+
+def product_detail(p, shop):
+    """Specs, uses, storage and buyer FAQs for a product page. Returns (html, faqs)."""
+    n, hi = p["name"], p.get("hindi", "")
+    ex = PRODUCT_EXTRA.get(p["slug"], {})
+    addr = shop.get("address") or {}
+    town = addr.get("town", "Badnagar"); district = addr.get("district", "Ujjain")
+    sizes = [pk[0] for pk in p["packs"]]
+    prices = [pk[1] for pk in p["packs"]]
+    biggest = max(p["packs"], key=lambda pk: grams(pk[0]) or 0)
+    per_kg = ""
+    if grams(biggest[0]):
+        per_kg = inr(round(biggest[1] / grams(biggest[0]) * 1000)) + " per kg in the " + biggest[0] + " pack"
+    form = "Whole spice" if "whole" in p["cat"].lower() else "Ground spice powder"
+    specs = [("Product", n + (f" ({hi})" if hi else "")), ("Category", p["cat"]), ("Form", form),
+             ("Pack sizes", ", ".join(sizes)),
+             ("Price", (inr(min(prices)) + " – " + inr(max(prices))) if min(prices) != max(prices) else inr(min(prices))),
+             ("Best value", per_kg),
+             ("Manufacturer", f"{shop['name']}, {town}, {district} district, Madhya Pradesh"),
+             ("Quality", "No added colour, no preservatives, 100% vegetarian"),
+             ("Licence", shop.get("_lic_short", "")),
+             ("Bulk supply", "5 kg, 10 kg, 30 kg and 50 kg packing for shops, wholesalers, hotels and caterers"),
+             ("Delivery", "All over India; order on the website, WhatsApp or phone")]
+    spec_rows = "".join(f"<tr><td><b>{e(k)}</b></td><td>{e(v)}</td></tr>" for k, v in specs if v)
+    about = ex.get("about") or p.get("desc", "")
+    uses = "".join(f"<li>{e(u)}</li>" for u in ex.get("uses", []))
+    storage = ex.get("storage", "Store in a cool, dry place away from direct sunlight and moisture. Keep sealed in an airtight container.")
+    phone = shop.get("phoneDisplay", "")
+    faqs = [
+      (f"What is the price of {n}?", f"{n} is available in {', '.join(sizes)} packs, priced from {inr(min(prices))} to {inr(max(prices))}" + (f" ({per_kg})" if per_kg else "") + f". Prices are factory-direct from {shop['name']}, {town}."),
+      (f"Is {n} available in bulk?", f"Yes. {shop['name']} supplies {n} in bulk packing of 5 kg, 10 kg, 30 kg and 50 kg for shops, wholesalers, hotels, caterers and food businesses, with a proper GST invoice. Free samples are available on request — send your requirement on WhatsApp or call {phone}."),
+      (f"Does {n} have added colour or preservatives?", f"No. {shop['name']} {n} has no added colour and no preservatives, and it is 100% vegetarian. It is cleaned, ground and packed in our own unit."),
+      (f"Where is {n} manufactured?", f"{n} is manufactured and packed by {shop['name']} at {town}, {district} district, Madhya Pradesh, India. {shop.get('_lic_short','')}"),
+      (f"How should I store {n}?", storage),
+      (f"How can I order {n}?", f"Add packs to the cart on bngfoods.in and place the order — it is sent to {shop['name']} on WhatsApp and the team calls to confirm delivery and payment. You can also order directly on WhatsApp or by calling {phone}. Payment by UPI, cash on delivery or IMPS/RTGS. Delivery is available all over India."),
+      (f"Do you offer private label packing for {n}?", f"Yes. {shop['name']} can pack {n} in your brand and pack size. Contact us on WhatsApp or call {phone} with your requirement."),
+    ]
+    faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faqs)
+    html_out = f"""
+<div class="box">
+  <h2 style="margin-top:4px">About {e(n)}</h2>
+  <p>{e(about)}</p>
+  {f'<h3>Uses</h3><ul class="ticks">{uses}</ul>' if uses else ''}
+  <h3>Storage</h3><p>{e(storage)}</p>
+</div>
+<h2>{e(n)} specifications</h2>
+<table><tbody>{spec_rows}</tbody></table>
+<h2>Frequently asked questions</h2>
+{faq_html}
+"""
+    return html_out, faqs
+
 # ---------------------------------------------------------------- pages
 def product_page(p, shop, by_cat):
     site = shop["siteUrl"].rstrip("/"); up = "../../"
@@ -338,6 +421,7 @@ def product_page(p, shop, by_cat):
     order_text = f"Namaste {shop['name']}, I want to order {p['name']}."
     bulk_text = f"Namaste {shop['name']}, I want bulk price for {p['name']}."
     related = [q for q in by_cat[p["cat"]] if q is not p][:8]
+    detail_html, detail_faqs = product_detail(p, shop)
     body = f"""
 <nav class="crumbs"><a href="{up}">Home</a> › <a href="{up}products/">Products</a> › <a href="{up}products/{slug(p['cat'])}/">{e(p['cat'])}</a> › {e(p['name'])}</nav>
 <div class="prod">
@@ -362,6 +446,7 @@ def product_page(p, shop, by_cat):
     <li>Registered food business: {shop['_lic_short']}</li>
   </ul>
 </div>
+{detail_html}
 {f'<h2>More {e(p["cat"])}</h2><div class="grid">' + ''.join(card(q, up) for q in related) + '</div>' if related else ''}
 """
     ld = [{"@context": "https://schema.org", "@type": "Product", "name": p["name"], "alternateName": p.get("hindi") or None,
@@ -372,6 +457,8 @@ def product_page(p, shop, by_cat):
                        "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
                        "url": url, "seller": {"@id": site + "/#business"}} for pk in p["packs"]]},
           crumbs_ld([("Home", "/"), ("Products", "/products/"), (p["cat"], f"/products/{slug(p['cat'])}/"), (p["name"], f"/products/{p['slug']}/")], site),
+          {"@context": "https://schema.org", "@type": "FAQPage",
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in detail_faqs]},
           org_ld(shop)]
     ld[0] = {k: v for k, v in ld[0].items() if v is not None}
     return page(2, title, desc, url, body, ld, shop, og_image=og_for(p["slug"], site),
