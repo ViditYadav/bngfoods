@@ -206,7 +206,7 @@ def page(depth, title, desc, canonical, body, ld, shop, og_image=None, og_alt=No
     site = shop.get("siteUrl", "").rstrip("/")
     ogi = og_image or (site + "/images/og-image.jpg")
     lds = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
-    wa = f"https://wa.me/{shop['whatsapp']}?text=" + urllib.parse.quote(f"Namaste {shop['name']}, I have a question about your products.")
+    wa = f"https://wa.me/{shop['whatsapp']}?text=" + urllib.parse.quote("नमस्ते BNG Foods 🙏 आपके शुद्ध मसालों के बारे में जानना है, कृपया जानकारी भेजिए।")
     return f"""<!DOCTYPE html>
 <html lang="{lang}"><head>
 {GA_HEAD}<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -253,7 +253,7 @@ def footer(depth, shop):
   <p><b style="color:#fff">{e(shop['name'])}</b> · <span lang="hi">{e(shop.get('taglineHindi',''))}</span> · {e(shop.get('tagline',''))}</p>
   <p>{e(address_line(shop))}{(' · <a href="' + e((shop.get('address') or {}).get('mapsUrl')) + '">Get directions</a>') if (shop.get('address') or {}).get('mapsUrl') else ''}</p>
   {'<p>' + ' · '.join(x for x in ['Open 24 hours, all 7 days' if shop.get('open247') else '', 'Delivery all over India' if shop.get('deliversAllIndia') else ''] if x) + '</p>' if shop.get('open247') or shop.get('deliversAllIndia') else ''}
-  <p><a href="tel:+{e(tel)}">{e(shop.get('phoneDisplay',''))}</a> · <a href="mailto:{e(shop.get('email',''))}">{e(shop.get('email',''))}</a> · <a href="https://wa.me/{e(shop['whatsapp'])}">WhatsApp</a></p>
+  <p><a href="tel:+{e(tel)}">{e(shop.get('phoneDisplay',''))}</a> · <a href="mailto:{e(shop.get('email',''))}">{e(shop.get('email',''))}</a> · <a href="https://wa.me/{e(shop['whatsapp'])}?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20BNG%20Foods%20%F0%9F%99%8F%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20%E0%A4%B6%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A7%20%E0%A4%AE%E0%A4%B8%E0%A4%BE%E0%A4%B2%E0%A5%8B%E0%A4%82%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%2C%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%AD%E0%A5%87%E0%A4%9C%E0%A4%BF%E0%A4%8F%E0%A5%A4">WhatsApp</a></p>
   <p class="links"><a href="{up}">Shop online</a><a href="{up}products/">All products</a>{links}<a href="{up}bulk-spices/">Bulk spices</a><a href="{up}blog/">Blog &amp; Guides</a><a href="{up}hi/blog/" lang="hi">हिंदी ब्लॉग</a><a href="{up}#certificates">Licences</a></p>
   {('<p class="links">Follow us: ' + ''.join(f'<a href="{e(u)}" target="_blank" rel="me noopener">{l}</a>' for _, l, u in social(shop)) + '</p>') if social(shop) else ''}
   <p style="font-size:12px;color:#b99b7a">{shop['_lic']}</p>
