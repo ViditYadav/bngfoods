@@ -1042,7 +1042,7 @@ function renderCheckout(){
       <div class="field"><span class="lt">Payment</span><div class="chips" role="radiogroup" aria-label="Payment" style="margin-top:4px">${PAY.map(p => `<button type="button" class="chip" role="radio" data-pay="${esc(p)}" aria-checked="${(customer.pay || PAY[0]) === p}">${esc(p)}</button>`).join("")}</div></div>
       ${fld("notes", "Notes (optional)", 'placeholder="GST no., delivery time"')}
       <button type="submit" class="btn btn-wa btn-block">Place order · ${inr(t.total)}</button>
-      <p class="note">We call you to confirm the order, delivery and payment.</p>
+      <p class="note">Delivery charges may be extra and will be confirmed on call / WhatsApp before dispatch. We call you to confirm the order, delivery and payment.</p>
     </form>`;
   $("#editCart").addEventListener("click", e => { e.preventDefault(); drawerView = "cart"; renderCart(); });
   const f = $("#coForm");
