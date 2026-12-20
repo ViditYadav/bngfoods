@@ -200,7 +200,7 @@ footer{background:#4A2414;color:#e6cdb0;font-size:13.5px;padding:20px 0 26px;mar
 footer a{color:#fff}footer p{margin:6px 0}footer .links a{margin-right:14px;display:inline-block;padding:3px 0}
 """
 
-def page(depth, title, desc, canonical, body, ld, shop, og_image=None, og_alt=None):
+def page(depth, title, desc, canonical, body, ld, shop, og_image=None, og_alt=None, lang="en", alternates=None):
     desc = clip(desc)
     up = "../" * depth
     site = shop.get("siteUrl", "").rstrip("/")
@@ -208,14 +208,15 @@ def page(depth, title, desc, canonical, body, ld, shop, og_image=None, og_alt=No
     lds = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     wa = f"https://wa.me/{shop['whatsapp']}?text=" + urllib.parse.quote(f"Namaste {shop['name']}, I have a question about your products.")
     return f"""<!DOCTYPE html>
-<html lang="en"><head>
+<html lang="{lang}"><head>
 {GA_HEAD}<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(canonical)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{e(shop['name'])}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{e(canonical)}"><meta property="og:locale" content="en_IN">
+<meta property="og:url" content="{e(canonical)}"><meta property="og:locale" content="{"hi_IN" if lang == "hi" else "en_IN"}">
+{''.join(f'<link rel="alternate" hreflang="{hl}" href="{e(hu)}">' for hl, hu in (alternates or []))}
 <meta property="og:image" content="{e(ogi)}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(og_alt or (shop['name'] + ' spice powders and whole spices'))}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}">
@@ -253,7 +254,7 @@ def footer(depth, shop):
   <p>{e(address_line(shop))}{(' · <a href="' + e((shop.get('address') or {}).get('mapsUrl')) + '">Get directions</a>') if (shop.get('address') or {}).get('mapsUrl') else ''}</p>
   {'<p>' + ' · '.join(x for x in ['Open 24 hours, all 7 days' if shop.get('open247') else '', 'Delivery all over India' if shop.get('deliversAllIndia') else ''] if x) + '</p>' if shop.get('open247') or shop.get('deliversAllIndia') else ''}
   <p><a href="tel:+{e(tel)}">{e(shop.get('phoneDisplay',''))}</a> · <a href="mailto:{e(shop.get('email',''))}">{e(shop.get('email',''))}</a> · <a href="https://wa.me/{e(shop['whatsapp'])}">WhatsApp</a></p>
-  <p class="links"><a href="{up}">Shop online</a><a href="{up}products/">All products</a>{links}<a href="{up}bulk-spices/">Bulk spices</a><a href="{up}blog/">Blog &amp; Guides</a><a href="{up}#certificates">Licences</a></p>
+  <p class="links"><a href="{up}">Shop online</a><a href="{up}products/">All products</a>{links}<a href="{up}bulk-spices/">Bulk spices</a><a href="{up}blog/">Blog &amp; Guides</a><a href="{up}hi/blog/" lang="hi">हिंदी ब्लॉग</a><a href="{up}#certificates">Licences</a></p>
   {('<p class="links">Follow us: ' + ''.join(f'<a href="{e(u)}" target="_blank" rel="me noopener">{l}</a>' for _, l, u in social(shop)) + '</p>') if social(shop) else ''}
   <p style="font-size:12px;color:#b99b7a">{shop['_lic']}</p>
 </div></footer>"""
@@ -623,7 +624,7 @@ def blog_index_page(shop):
     body = f"""
 <nav class="crumbs"><a href="{up}">Home</a> › Blog &amp; Guides</nav>
 <h1>Blog &amp; Guides <small lang="hi">मसाला गाइड और रेसिपी</small></h1>
-<p class="lead">How to check pure haldi and mirchi, store spices correctly, and cook with them — practical guides and recipes from {e(shop['name'])}, Badnagar, Madhya Pradesh.</p>
+<p class="lead">How to check pure haldi and mirchi, store spices correctly, and cook with them — practical guides and recipes from {e(shop['name'])}, Badnagar, Madhya Pradesh. <a href="{up}hi/blog/" lang="hi">हिंदी में पढ़ें</a></p>
 {cards}
 """
     ld = [{"@context": "https://schema.org", "@type": "Blog", "name": f"{shop['name']} Blog & Guides",
@@ -633,7 +634,8 @@ def blog_index_page(shop):
           crumbs_ld([("Home", "/"), ("Blog & Guides", "/blog/")], site), org_ld(shop)]
     return page(1, f"Blog & Guides: Pure Spice Tips and Recipes | {shop['name']}",
                 "Guides to check pure haldi and lal mirchi powder, store spices for 12 months, and recipes like haldi doodh and dal tadka — from BNG Foods, Badnagar.",
-                site + "/blog/", body, ld, shop, og_image=og_for("blog", site), og_alt=f"{shop['name']} blog and spice guides")
+                site + "/blog/", body, ld, shop, og_image=og_for("blog", site), og_alt=f"{shop['name']} blog and spice guides",
+                alternates=[("en-IN", site + "/blog/"), ("hi-IN", site + "/hi/blog/"), ("x-default", site + "/blog/")])
 
 def blog_post_page(post, shop, products):
     site = shop["siteUrl"].rstrip("/"); up = "../../"
@@ -656,7 +658,7 @@ def blog_post_page(post, shop, products):
     body = f"""
 <nav class="crumbs"><a href="{up}">Home</a> › <a href="{up}blog/">Blog &amp; Guides</a> › {e(post['title'])}</nav>
 <h1>{e(post['title'])}<small lang="hi">{e(post['hindi'])}</small></h1>
-<p class="lead">{e(post['intro'])}</p>
+<p class="lead">{e(post['intro'])} <a href="{up}hi/blog/{post['slug']}/" lang="hi">हिंदी में पढ़ें</a></p>
 {secs}
 {rel_html}
 <h2>Frequently asked questions</h2>
@@ -674,7 +676,139 @@ def blog_post_page(post, shop, products):
           crumbs_ld([("Home", "/"), ("Blog & Guides", "/blog/"), (post["title"], f"/blog/{post['slug']}/")], site),
           org_ld(shop)]
     return page(2, fit_title(f"{post['title']} | {shop['name']}", post["title"]), clip(post["desc"]), url, body, ld, shop,
-                og_image=og_for("blog-" + post["slug"], site), og_alt=post["title"])
+                og_image=og_for("blog-" + post["slug"], site), og_alt=post["title"],
+                alternates=blog_alternates(site, post["slug"]))
+
+# ---------------------------------------------------------------- Hindi blog (हिंदी ब्लॉग)
+BLOG_POSTS_HI = {
+ "how-to-check-pure-haldi-powder-at-home": {
+  "title": "शुद्ध हल्दी पाउडर कैसे पहचानें — घर पर आसान टेस्ट",
+  "desc": "घर पर शुद्ध हल्दी पाउडर पहचानने के आसान टेस्ट — पानी टेस्ट, नींबू टेस्ट, रंग और खुशबू की जांच। BNG Foods, बड़नगर (मध्य प्रदेश) द्वारा जानकारी।",
+  "intro": "हल्दी पाउडर में सबसे ज़्यादा मिलावट होती है — स्टार्च, चाक पाउडर या कृत्रिम पीला रंग मिलाया जाता है। FSSAI के DART टेस्ट पर आधारित ये घरेलू जांच आपको गुणवत्ता समझने में मदद करेंगी। घरेलू टेस्ट केवल संकेत देते हैं, पक्की जांच लैब टेस्ट से ही होती है, लेकिन ज़्यादातर मिलावट इनसे पकड़ में आ जाती है।",
+  "sections": [
+   ("1. पानी टेस्ट", ["एक गिलास गुनगुने पानी पर एक चम्मच हल्दी पाउडर छिड़कें, हिलाएं नहीं। शुद्ध हल्दी धीरे-धीरे नीचे बैठ जाती है और पानी लगभग साफ रहता है, हल्का पीला रंग आता है। अगर पानी तुरंत गहरा पीला या नारंगी हो जाए और रंग की धारियां फैलने लगें, तो कृत्रिम रंग मिला हो सकता है।"], []),
+   ("2. नींबू टेस्ट (मेटानिल येलो जांच)", ["थोड़ी हल्दी पानी में मिलाकर नींबू का रस या सिरका डालें। शुद्ध हल्दी पीली रहती है या हल्की पड़ जाती है। अगर रंग गुलाबी या मैजेंटा हो जाए तो प्रतिबंधित रंग मेटानिल येलो हो सकता है — ऐसी हल्दी बिल्कुल न खाएं।"], []),
+   ("3. रंग, खुशबू और स्पर्श", [], ["शुद्ध हल्दी का रंग गहरा प्राकृतिक सुनहरा-पीला होता है, चमकीला नींबू-पीला या नारंगी नहीं", "खुशबू मिट्टी जैसी और हल्की तीखी होती है; मिलावटी पाउडर में खुशबू कम या केमिकल जैसी होती है", "उंगलियों में रगड़ने पर शुद्ध हल्दी मुलायम लगती है और पीला रंग छोड़ती है जो साबुन से धुल जाता है; चाक जैसा या किरकिरा लगना मिलावट का संकेत है"]),
+   ("4. पंजीकृत निर्माता से खरीदें", ["सबसे पक्की जांच सही स्रोत है। FSSAI पंजीकृत निर्माता से हल्दी लें जो अपनी यूनिट में पीसकर पैक करता हो और थोक ऑर्डर पर GST बिल देता हो। BNG Foods हल्दी पाउडर बड़नगर, मध्य प्रदेश में बिना रंग और बिना प्रिज़र्वेटिव के बनाया जाता है, शेल्फ लाइफ 12 महीने है।"], []),
+  ],
+  "faqs": [("घर पर हल्दी पाउडर की शुद्धता कैसे जांचें?", "गुनगुने पानी पर हल्दी छिड़कें, हिलाएं नहीं: शुद्ध हल्दी नीचे बैठती है और पानी साफ रहता है, मिला हुआ रंग तुरंत फैलता है। हल्दी के पानी में नींबू डालने पर गुलाबी रंग मेटानिल येलो का संकेत है।"),
+           ("शुद्ध हल्दी पाउडर का रंग कैसा होना चाहिए?", "शुद्ध हल्दी गहरे सुनहरे-पीले रंग की होती है और खुशबू मिट्टी जैसी होती है। बहुत चमकीला नींबू-पीला या नारंगी रंग मिलावट का संकेत हो सकता है।"),
+           ("थोक में शुद्ध हल्दी पाउडर कहां मिलेगा?", "BNG Foods, बड़नगर (जिला उज्जैन, MP) से हल्दी पाउडर 100 ग्राम, 200 ग्राम, 500 ग्राम पैक और 5–50 किलो थोक पैकिंग में फैक्ट्री-डायरेक्ट मिलता है, GST बिल और मुफ्त सैंपल उपलब्ध है।")]},
+ "how-to-check-pure-lal-mirchi-powder": {
+  "title": "शुद्ध लाल मिर्ची पाउडर कैसे पहचानें — रंग और मिलावट की जांच",
+  "desc": "शुद्ध लाल मिर्ची पाउडर पहचानने के घरेलू टेस्ट — पानी टेस्ट से ईंट पाउडर और कृत्रिम रंग पकड़ें, रगड़ टेस्ट, खुशबू और तीखापन जांच। BNG Foods, बड़नगर।",
+  "intro": "लाल मिर्ची पाउडर खाने को रंग और तीखापन देता है, इसलिए इसमें ईंट पाउडर, भूसी, स्टार्च और कृत्रिम लाल रंग मिलाने की मिलावट आम है। ये घरेलू जांच घर, होटल और थोक खरीदारों को शुद्धता समझने में मदद करेंगी। ये केवल संकेत हैं — पक्की जांच लैब टेस्ट से होती है।",
+  "sections": [
+   ("1. पानी टेस्ट", ["एक गिलास पानी पर एक चम्मच मिर्ची पाउडर छिड़ककर 10–15 मिनट छोड़ दें। शुद्ध मिर्ची ऊपर तैरती है और हल्का प्राकृतिक रंग छोड़ती है। ईंट पाउडर या रेत तुरंत नीचे किरकिरी परत बनाकर बैठ जाती है, और कृत्रिम रंग तेज़ी से घुलकर पानी को चमकीला लाल कर देता है।"], []),
+   ("2. रगड़ टेस्ट", ["थोड़ा पाउडर उंगलियों में रगड़ें। शुद्ध मिर्ची प्राकृतिक तेल के कारण हल्की चिकनी लगती है और रंग एकसमान होता है। सूखा, किरकिरा या रेतीला लगना ईंट पाउडर या भूसी की मिलावट का संकेत है।"], []),
+   ("3. खुशबू, रंग और तीखापन", [], ["शुद्ध मिर्ची की खुशबू तेज़ और तीखी होती है, बासी या केमिकल जैसी नहीं", "प्राकृतिक रंग गहरा लाल होता है, चमकीला या फ्लोरोसेंट नहीं", "BNG Foods मिर्ची हॉट (तेज़) तीखापन वाली है, चुनी हुई सूखी लाल मिर्च से बिना रंग मिलाए पीसी जाती है"]),
+   ("4. थोक खरीदारों के लिए", ["होटल, कैटरर और थोक व्यापारी बल्क ऑर्डर से पहले मुफ्त सैंपल मांगें, FSSAI लाइसेंस और GST बिल जांचें और शेल्फ लाइफ पूछें — BNG Foods मिर्ची पाउडर की शेल्फ लाइफ 12 महीने है और यह बड़नगर, मध्य प्रदेश से 5, 10, 30 और 50 किलो थोक पैकिंग में मिलता है।"], []),
+  ],
+  "faqs": [("लाल मिर्ची पाउडर में रंग मिला है, कैसे पता करें?", "पानी पर छिड़ककर 10–15 मिनट छोड़ें। कृत्रिम रंग तुरंत घुलकर पानी चमकीला लाल कर देता है; ईंट पाउडर नीचे बैठ जाता है। शुद्ध मिर्ची तैरती है और हल्का रंग छोड़ती है।"),
+           ("कुछ मिर्ची पाउडर बहुत चमकीला लाल क्यों दिखता है?", "अप्राकृतिक चमकीला लाल रंग कृत्रिम रंग का संकेत हो सकता है। शुद्ध मिर्ची गहरे प्राकृतिक लाल रंग की होती है और खुशबू तेज़ होती है।"),
+           ("थोक में शुद्ध लाल मिर्ची पाउडर कहां मिलेगा?", "BNG Foods, बड़नगर (जिला उज्जैन, MP) से लाल मिर्ची पाउडर — सामान्य और महाराज जी स्पेशल (पटना क्वालिटी) — रिटेल पैक और 5–50 किलो थोक पैकिंग में फैक्ट्री-डायरेक्ट मिलता है।")]},
+ "haldi-doodh-turmeric-milk-recipe": {
+  "title": "हल्दी दूध रेसिपी — पारंपरिक हल्दी वाला दूध",
+  "desc": "शुद्ध हल्दी पाउडर, काली मिर्च और अदरक से आसान हल्दी दूध रेसिपी — सामग्री, विधि और टिप्स, BNG Foods बड़नगर द्वारा।",
+  "intro": "हल्दी दूध सर्दी की शामों और मौसम बदलने पर भारत का पारंपरिक पेय है। इसका राज़ है शुद्ध हल्दी पाउडर और एक चुटकी काली मिर्च, जो हल्दी के करक्यूमिन को शरीर में अवशोषित होने में मदद करती है।",
+  "sections": [
+   ("सामग्री (1 गिलास)", [], ["1 गिलास (250 मि.ली.) दूध", "1/2 चम्मच BNG Foods हल्दी पाउडर", "एक चुटकी काली मिर्च पाउडर", "1/2 चम्मच कद्दूकस अदरक (वैकल्पिक)", "शहद या गुड़ स्वादानुसार (वैकल्पिक)"]),
+   ("विधि", ["दूध को धीमी आंच पर गर्म करें। हल्दी पाउडर, काली मिर्च और अदरक अच्छी तरह मिलाएं ताकि गांठ न पड़े। 3–4 मिनट हल्का उबालें, तेज़ उबाल न आने दें। चाहें तो छान लें, मीठा मिलाएं और गर्म पिएं।"], []),
+   ("टिप्स", [], ["बिना रंग वाली शुद्ध हल्दी लें — दूध सुनहरा होना चाहिए, नारंगी नहीं", "थोड़ा घी या नारियल तेल भी करक्यूमिन अवशोषण में मदद करता है", "सर्दियों में रात को या सर्दी-जुकाम महसूस होने पर पिएं"]),
+  ],
+  "faqs": [("हल्दी दूध में कितनी हल्दी डालें?", "एक गिलास दूध में आधा चम्मच हल्दी पाउडर काफी है। करक्यूमिन अवशोषण के लिए एक चुटकी काली मिर्च ज़रूर डालें।"),
+           ("बिना दूध के हल्दी दूध बन सकता है?", "हां, पानी या प्लांट-बेस्ड दूध में हल्दी, अदरक और काली मिर्च उबालकर शहद या गुड़ मिलाकर बना सकते हैं।")]},
+ "dhaba-style-dal-tadka-recipe": {
+  "title": "ढाबा स्टाइल दाल तड़का रेसिपी — साबुत लाल मिर्च के साथ",
+  "desc": "साबुत लाल मिर्च, हल्दी और धनिया पाउडर से ढाबा स्टाइल दाल तड़का रेसिपी — सामग्री और आसान विधि, BNG Foods बड़नगर द्वारा।",
+  "intro": "धुआंदार, घी से भरपूर तड़का ही ढाबे की दाल को खास बनाता है। गर्म घी में तली साबुत लाल मिर्च रंग, खुशबू और तेज़ तीखापन देती है जो केवल पाउडर से नहीं आता।",
+  "sections": [
+   ("सामग्री (4 लोगों के लिए)", [], ["1 कप अरहर दाल, धुली हुई", "1/2 चम्मच BNG Foods हल्दी पाउडर", "1 चम्मच BNG Foods धनिया पाउडर", "1/2 चम्मच BNG Foods लाल मिर्ची पाउडर", "2–3 BNG Foods साबुत लाल मिर्च", "1 चम्मच जीरा, 4–5 लहसुन की कलियां कटी हुई", "1 प्याज़ और 1 टमाटर, कटा हुआ", "2 बड़े चम्मच घी, नमक स्वादानुसार, हरा धनिया"]),
+   ("विधि", ["दाल को हल्दी, नमक और 3 कप पानी के साथ कुकर में 3–4 सीटी तक पकाएं। कड़ाही में घी गर्म करके जीरा और साबुत लाल मिर्च डालें, फिर लहसुन सुनहरा करें। प्याज़ नरम होने तक भूनें, टमाटर, धनिया पाउडर और मिर्ची पाउडर डालकर घी अलग होने तक पकाएं। यह तड़का दाल पर डालें, 2 मिनट उबालें, हरा धनिया डालकर चावल या रोटी के साथ गर्म परोसें।"], []),
+   ("टिप्स", [], ["साबुत मिर्च पहले गर्म घी में डालें — रंग और खुशबू घी में उतरती है", "अतिरिक्त धुआंदार स्वाद के लिए परोसने से पहले घी, लहसुन और एक साबुत मिर्च का छोटा तड़का और लगाएं", "BNG Foods मिर्ची हॉट है, इसलिए मिर्ची पाउडर स्वादानुसार डालें"]),
+  ],
+  "faqs": [("तड़के में पाउडर की जगह साबुत लाल मिर्च क्यों डालते हैं?", "गर्म घी में तली साबुत लाल मिर्च रंग, खुशबू और संतुलित तीखापन देती है, जबकि पाउडर सीधा तीखापन देता है। दोनों मिलकर ढाबा जैसा स्वाद बनता है।"),
+           ("दाल तड़का के लिए कौन सी दाल सबसे अच्छी है?", "अरहर दाल सबसे पारंपरिक है; अरहर और मसूर का मिश्रण भी अच्छा बनता है और जल्दी पकता है।")]},
+ "how-to-store-spices-to-keep-fresh": {
+  "title": "मसाले 12 महीने ताज़ा कैसे रखें — सही भंडारण के तरीके",
+  "desc": "हल्दी, मिर्ची, धनिया पाउडर और साबुत मसाले सही तरीके से रखें ताकि रंग, खुशबू और तीखापन 12 महीने की शेल्फ लाइफ तक बना रहे — BNG Foods बड़नगर के टिप्स।",
+  "intro": "हवा, नमी, गर्मी और धूप से मसालों का रंग, खुशबू और तीखापन घट जाता है। सही भंडारण से BNG Foods मसाले अपनी पूरी 12 महीने की शेल्फ लाइफ तक गुणवत्ता बनाए रखते हैं।",
+  "sections": [
+   ("पांच नियम", [], ["हवाबंद डिब्बे: खुले पैक को स्टील या कांच के कसकर बंद होने वाले डिब्बों में रखें", "ठंडी और सूखी जगह: चूल्हे, भाप और सीधी धूप से दूर रखें", "केवल सूखा चम्मच: नमी से गांठ पड़ती है और मसाला खराब होता है", "साबुत मसाले पाउडर से ज़्यादा चलते हैं — पाउडर उतना लें जो 2–3 महीने में खत्म हो", "डिब्बों पर पैकिंग का महीना लिखें ताकि पुराना स्टॉक पहले इस्तेमाल हो"]),
+   ("दुकान और थोक खरीदारों के लिए", ["थोक बैग बंद करके, फर्श से ऊपर और नमी वाली दीवारों से दूर रखें। पहले आया स्टॉक पहले बेचें और स्टॉक निकालने के बाद बैग फिर से बंद करें। BNG Foods बड़नगर, मध्य प्रदेश से 12 महीने शेल्फ लाइफ के साथ 5–50 किलो थोक पैकिंग देता है।"], []),
+  ],
+  "faqs": [("मसाला पाउडर कितने समय तक ताज़ा रहता है?", "हवाबंद डिब्बे में ठंडी, सूखी जगह पर धूप से दूर रखने से मसाला पाउडर 12 महीने तक अच्छा रंग और खुशबू बनाए रखता है। साबुत मसाले और भी लंबे चलते हैं।"),
+           ("मिर्ची पाउडर का रंग क्यों उड़ जाता है?", "हवा, नमी और धूप से मिर्ची का रंग और तीखापन घटता है। हवाबंद, अंधेरी और सूखी जगह पर रखने से यह नहीं होता।")]},
+}
+
+def blog_alternates(site, slug):
+    return [("en-IN", f"{site}/blog/{slug}/"), ("hi-IN", f"{site}/hi/blog/{slug}/"),
+            ("x-default", f"{site}/blog/{slug}/")]
+
+def hi_blog_index_page(shop):
+    site = shop["siteUrl"].rstrip("/"); up = "../../"
+    cards = "".join(
+        f'<div class="box"><h2 style="margin-top:4px"><a href="{up}hi/blog/{slug}/">{e(h["title"])}</a></h2>'
+        f'<p>{e(h["desc"])}</p><p><a href="{up}hi/blog/{slug}/">पढ़ें</a></p></div>'
+        for slug, h in BLOG_POSTS_HI.items())
+    body = f"""
+<nav class="crumbs"><a href="{up}">होम</a> › हिंदी ब्लॉग और गाइड</nav>
+<h1>हिंदी ब्लॉग और गाइड <small>मसाला गाइड और रेसिपी</small></h1>
+<p class="lead">शुद्ध हल्दी और मिर्ची कैसे पहचानें, मसाले सही तरीके से कैसे रखें और उनसे स्वादिष्ट खाना कैसे बनाएं — {e(shop['name'])}, बड़नगर, मध्य प्रदेश की व्यावहारिक गाइड और रेसिपी। <a href="{up}blog/">English version</a></p>
+{cards}
+"""
+    ld = [{"@context": "https://schema.org", "@type": "Blog", "name": f"{shop['name']} हिंदी ब्लॉग",
+           "url": site + "/hi/blog/", "inLanguage": "hi-IN", "publisher": {"@id": site + "/#business"},
+           "blogPost": [{"@type": "BlogPosting", "headline": h["title"], "url": f"{site}/hi/blog/{slug}/",
+                         "datePublished": "2026-12-20"} for slug, h in BLOG_POSTS_HI.items()]},
+          crumbs_ld([("होम", "/"), ("हिंदी ब्लॉग", "/hi/blog/")], site), org_ld(shop)]
+    return page(2, f"हिंदी ब्लॉग: शुद्ध मसाला गाइड और रेसिपी | {shop['name']}",
+                "शुद्ध हल्दी और लाल मिर्ची पहचानने की गाइड, मसाले 12 महीने ताज़ा रखने के तरीके, हल्दी दूध और दाल तड़का रेसिपी — BNG Foods, बड़नगर।",
+                site + "/hi/blog/", body, ld, shop, og_image=og_for("blog", site),
+                og_alt=f"{shop['name']} हिंदी ब्लॉग", lang="hi",
+                alternates=[("en-IN", site + "/blog/"), ("hi-IN", site + "/hi/blog/"), ("x-default", site + "/blog/")])
+
+def hi_blog_post_page(slug, post, shop, products):
+    h = BLOG_POSTS_HI[slug]
+    site = shop["siteUrl"].rstrip("/"); up = "../../../"
+    url = f"{site}/hi/blog/{slug}/"
+    secs = ""
+    for head, paras, bullets in h["sections"]:
+        secs += f"<h2>{e(head)}</h2>" + "".join(f"<p>{e(t)}</p>" for t in paras)
+        if bullets:
+            secs += '<ul class="ticks">' + "".join(f"<li>{e(b)}</li>" for b in bullets) + "</ul>"
+    faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in h["faqs"])
+    rel = next((p for p in products if p["slug"] == post.get("product")), None)
+    rel_html = ""
+    if rel:
+        rel_html = (f'<div class="box"><h2 style="margin-top:4px">{e(rel.get("hindi") or rel["name"])} फैक्ट्री-डायरेक्ट खरीदें</h2>'
+                    f'<p>पैक: {e(", ".join(pk[0] for pk in rel["packs"]))}। बिना रंग, बिना प्रिज़र्वेटिव, 12 महीने शेल्फ लाइफ।</p>'
+                    f'<div class="acts"><a class="btn btn-red" href="{up}products/{rel["slug"]}/">{e(rel["name"])} देखें</a>'
+                    f'<a class="btn btn-wa" href="{e(wa_link(shop, "Namaste " + shop["name"] + ", I want to order " + rel["name"] + "."))}">WhatsApp पर ऑर्डर करें</a></div></div>')
+    others = "".join(f'<li><a href="{up}hi/blog/{s}/">{e(x["title"])}</a></li>' for s, x in BLOG_POSTS_HI.items() if s != slug)
+    body = f"""
+<nav class="crumbs"><a href="{up}">होम</a> › <a href="{up}hi/blog/">हिंदी ब्लॉग</a> › {e(h['title'])}</nav>
+<h1>{e(h['title'])}</h1>
+<p class="lead">{e(h['intro'])} <a href="{up}blog/{slug}/">English version</a></p>
+{secs}
+{rel_html}
+<h2>अक्सर पूछे जाने वाले सवाल</h2>
+{faq_html}
+<h2>और गाइड व रेसिपी</h2>
+<ul class="ticks">{others}</ul>
+"""
+    ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": h["title"],
+           "description": h["desc"], "url": url, "datePublished": post["date"], "dateModified": TODAY,
+           "inLanguage": "hi-IN", "author": {"@id": site + "/#business"},
+           "publisher": {"@id": site + "/#business"}, "mainEntityOfPage": url,
+           "image": site + "/images/og-image.jpg"},
+          {"@context": "https://schema.org", "@type": "FAQPage",
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in h["faqs"]]},
+          crumbs_ld([("होम", "/"), ("हिंदी ब्लॉग", "/hi/blog/"), (h["title"], f"/hi/blog/{slug}/")], site),
+          org_ld(shop)]
+    return page(3, fit_title(f"{h['title']} | {shop['name']}", h["title"]), clip(h["desc"]), url, body, ld, shop,
+                og_image=og_for("blog-" + slug, site), og_alt=h["title"], lang="hi",
+                alternates=blog_alternates(site, slug))
 
 # ---------------------------------------------------------------- build
 def main():
@@ -716,11 +850,14 @@ def main():
     write("blog/index.html", blog_index_page(shop))
     for post in BLOG_POSTS:
         write(f"blog/{post['slug']}/index.html", blog_post_page(post, shop, products))
+    write("hi/blog/index.html", hi_blog_index_page(shop))
+    for post in BLOG_POSTS:
+        write(f"hi/blog/{post['slug']}/index.html", hi_blog_post_page(post['slug'], post, shop, products))
 
     def lm(u):
         rel = (u.strip("/") + "/index.html") if u != "/" else None
         return state.get(rel, {}).get("lastmod", TODAY) if rel else TODAY
-    urls = [("/", "1.0"), ("/products/", "0.8"), ("/bulk-spices/", "0.9")] + [(f"/products/{slug(c)}/", "0.8") for c in cats] + [(f"/products/{p['slug']}/", "0.7") for p in products] + [("/blog/", "0.7")] + [(f"/blog/{post['slug']}/", "0.6") for post in BLOG_POSTS] + [("/brochure/", "0.6")]
+    urls = [("/", "1.0"), ("/products/", "0.8"), ("/bulk-spices/", "0.9")] + [(f"/products/{slug(c)}/", "0.8") for c in cats] + [(f"/products/{p['slug']}/", "0.7") for p in products] + [("/blog/", "0.7")] + [(f"/blog/{post['slug']}/", "0.6") for post in BLOG_POSTS] + [("/hi/blog/", "0.7")] + [(f"/hi/blog/{post['slug']}/", "0.6") for post in BLOG_POSTS] + [("/brochure/", "0.6")]
     home_lm = max([v["lastmod"] for v in state.values()] + ["2000-01-01"])
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{site}{u}</loc><lastmod>{home_lm if u in ('/', '/brochure/') else lm(u)}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n")
@@ -749,7 +886,8 @@ def main():
         L += [f"- [{p['name']}" + (f" ({p['hindi']})" if p.get("hindi") else "") + f"]({site}/products/{p['slug']}/)" + (f": {p['desc']}" if p.get("desc") else "") for p in items]
         L.append("")
     L += ["## Guides and recipes"] + [f"- [{post['title']}]({site}/blog/{post['slug']}/): {post['desc']}" for post in BLOG_POSTS] + [""]
-    L += ["## Pages", f"- [Blog and guides]({site}/blog/)", f"- [Home and online order]({site}/)", f"- [All products with prices]({site}/products/)", f"- [Bulk spices and masala supply]({site}/bulk-spices/)",
+    L += ["## Hindi guides (हिंदी गाइड)"] + [f"- [{h['title']}]({site}/hi/blog/{slug}/): {h['desc']}" for slug, h in BLOG_POSTS_HI.items()] + [""]
+    L += ["## Pages", f"- [Blog and guides]({site}/blog/)", f"- [Hindi blog]({site}/hi/blog/)", f"- [Home and online order]({site}/)", f"- [All products with prices]({site}/products/)", f"- [Bulk spices and masala supply]({site}/bulk-spices/)",
           f"- [About]({site}/#about)", f"- [Licences and certificates]({site}/#certificates)", f"- [Contact]({site}/#contact)", ""]
     write("llms.txt", "\n".join(L))
 
