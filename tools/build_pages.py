@@ -525,6 +525,7 @@ def bulk_page(products, shop):
         ("Do you provide a GST invoice?", f"Yes. {shop['name']} is GST registered and supplies with a proper GST invoice."),
         ("Do you offer private label or custom packing?", "Yes. We can pack in your brand and pack size; contact us with your requirement."),
         ("Where is your factory?", address_line(shop) + "." + (" Google Maps: " + (shop.get("address") or {}).get("mapsUrl") if (shop.get("address") or {}).get("mapsUrl") else "")),
+        ("Are delivery charges included in bulk prices?", "Delivery charges may be extra. Transport cost depends on order quantity and delivery location, and our team confirms the total, including delivery, before dispatch."),
         ("How do I get a bulk price?", f"Send your requirement on WhatsApp or call {shop.get('phoneDisplay','')}. Our team will share pricing."),
     ]
     faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>" for q, ans in faqs)
@@ -538,9 +539,10 @@ def bulk_page(products, shop):
   <li><b>Factory-direct pricing</b> – no middlemen, better margins for resellers.</li>
   <li><b>Bulk bags:</b> {', '.join(e(s) for s in sizes)}.</li>
   <li><b>Private label &amp; custom packing</b> – your brand, your pack size.</li>
+  <li><b>Delivery charges may be extra</b> – transport/delivery cost depends on quantity and delivery location, and is confirmed before dispatch.</li>
   <li><b>Registered supplier:</b> {shop['_lic_short']}</li>
 </ul></div>
-{('<h2>Products available in bulk</h2><table><thead><tr><th>Product</th><th>Bulk bag sizes</th></tr></thead><tbody>' + rows + '</tbody></table><p class="lead" style="margin-top:10px">Bulk rates depend on quantity and current market price. <a href="' + e(quote) + '">Ask on WhatsApp</a> or call for today&#39;s rate.</p>') if rows else ''}
+{('<h2>Products available in bulk</h2><table><thead><tr><th>Product</th><th>Bulk bag sizes</th></tr></thead><tbody>' + rows + '</tbody></table><p class="lead" style="margin-top:10px">Bulk rates depend on quantity and current market price. Delivery charges may be extra, depending on quantity and delivery location. <a href="' + e(quote) + '">Ask on WhatsApp</a> or call for today&#39;s rate.</p>') if rows else ''}
 <h2>Questions</h2>{faq_html}
 """
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
